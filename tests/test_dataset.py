@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -77,6 +78,37 @@ def test_missing_file_and_bad_extension(tmp_path: Path) -> None:
     (tmp_path / "data.csv").write_text("id,input\n", encoding="utf-8")
     with pytest.raises(InvalidInputError, match="unsupported dataset format"):
         load_dataset(tmp_path / "data.csv")
+
+
+@pytest.mark.parametrize(
+    ("label", "transform"),
+    [
+        ("lf", lambda data: data),
+        ("crlf", lambda data: data.replace(b"\n", b"\r\n")),
+        ("bom", lambda data: b"\xef\xbb\xbf" + data),
+    ],
+)
+def test_identity_is_stable_for_lf_crlf_and_bom(
+    fixtures: Path, tmp_path: Path, label: str, transform: Callable[[bytes], bytes]
+) -> None:
+    """Windows line endings and a UTF-8 BOM must not change dataset identity."""
+    source = (fixtures / "valid.jsonl").read_bytes()
+    base = load_dataset(fixtures / "valid.jsonl")
+    variant = tmp_path / f"{label}.jsonl"
+    variant.write_bytes(transform(source))
+    loaded = load_dataset(variant)
+    assert [e.id for e in loaded.examples] == [e.id for e in base.examples]
+    assert loaded.identity == base.identity, label
+
+
+def test_identity_still_detects_a_content_change_in_a_variant(
+    fixtures: Path, tmp_path: Path
+) -> None:
+    """Negative control: the equality above is not a constant function."""
+    original = (fixtures / "valid.jsonl").read_text(encoding="utf-8")
+    changed = tmp_path / "changed.jsonl"
+    changed.write_text(original.replace("easy", "medium", 1), encoding="utf-8")
+    assert load_dataset(changed).identity != load_dataset(fixtures / "valid.jsonl").identity
 
 
 def test_explicit_encoding_and_bom(tmp_path: Path) -> None:
