@@ -103,6 +103,18 @@ def cmd_run_show(args: argparse.Namespace) -> int:
 def cmd_run_list(args: argparse.Namespace) -> int:
     store = RunStore(args.store)
     runs = store.list()
+    if args.json:
+        rows = []
+        for path in runs:
+            record = store.load(str(path))
+            rows.append({
+                "run_id": record.run_id,
+                "created_at": record.created_at,
+                "name": record.name,
+                "path": str(path),
+            })
+        _out(to_json(rows))
+        return EXIT_OK
     if not runs:
         _out(f"No runs stored in {store.root}")
         return EXIT_OK
@@ -230,6 +242,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.set_defaults(func=cmd_run_show)
     ls = rn.add_parser("list", help="list stored run IDs")
+    ls.add_argument("--json", action="store_true", help="machine-readable run list")
     ls.set_defaults(func=cmd_run_list)
 
     c = sub.add_parser("compare", help="compare two compatible runs")

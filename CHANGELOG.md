@@ -8,6 +8,7 @@ Versioning: see [policies/release.md](policies/release.md).
 ### Added
 - GitLab CI example in `docs/ci-integration.md` (#52).
 - `--paired-method auto` for `osel compare` and `osel check` (and `compare_runs(..., paired_method="auto")`): pass/fail metrics get an exact paired interval (Newcombe score interval) and an exact McNemar p-value instead of the bootstrap, which is too narrow on small eval sets. Comparison output gains `paired_method`, `discordant_b`, `discordant_c` and `mcnemar_p`. The default is unchanged (`bootstrap`); a warning suggests `auto` when a metric is pass/fail.
+- `osel run list --json` prints a machine-readable array of stored runs (`run_id`, `created_at`, `name`, `path`), oldest first; an empty store prints `[]` (#26).
 
 ## [0.1.0a2] — 2026-12-10
 
