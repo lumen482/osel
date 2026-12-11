@@ -5,6 +5,9 @@ Versioning: see [policies/release.md](policies/release.md).
 
 ## [Unreleased]
 
+### Added
+- GitLab CI example in `docs/ci-integration.md` (#52).
+
 ## [0.1.0a2] — 2026-12-10
 
 ### Added
