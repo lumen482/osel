@@ -84,7 +84,9 @@ def cmd_eval_run(args: argparse.Namespace) -> int:
     path = RunStore(args.store).save(record)
     if args.output:
         save_run(record, args.output)
-    if args.json:
+    if args.quiet:
+        _out(f"Saved run {record.run_id} -> {path}")
+    elif args.json:
         _out(to_json(run_summary(record)))
     else:
         _out(render_run(record))
@@ -220,6 +222,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--output", "-o", help="also write the run record to this path")
     r.add_argument("--name", help="override the run name")
     r.add_argument("--json", action="store_true")
+    r.add_argument("--quiet", action="store_true", help="print only the saved-run line")
     r.set_defaults(func=cmd_eval_run)
 
     rn = sub.add_parser("run", help="inspect stored runs").add_subparsers(
