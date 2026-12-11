@@ -33,7 +33,7 @@ def test_missing_prediction_recorded_not_fatal(make_eval) -> None:
     assert d["errors"][0]["stage"] == "predict" and "no prediction" in d["errors"][0]["message"]
     assert rec.aggregates["exact_match"]["n"] == 3
     assert rec.aggregates["exact_match"]["n_errors"] == 1
-    assert any("not in the dataset" in w for w in rec.warnings)
+    assert "1 prediction(s) have ids not in the dataset and were ignored" in rec.warnings
 
 
 def test_system_exceptions_recorded_safely(tmp_path: Path, examples_dir: Path) -> None:
