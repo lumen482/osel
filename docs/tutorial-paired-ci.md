@@ -55,6 +55,7 @@ Swap the roles to pretend someone shipped v1 *after* v2:
 ```bash
 osel check --baseline v2.json --current v1.json --require-ci
 echo $?   # 1
+# PowerShell: Write-Output $LASTEXITCODE
 ```
 
 ```text
