@@ -17,7 +17,34 @@ osel --version
 
 Pin the version. Alpha releases may change behavior between versions.
 
-osel is only published as a pre-release so far. `pip install osel` picks it up while no final release exists; `pip index versions osel` needs `--pre` to list it. To try unreleased changes, install from source: `pip install "git+https://github.com/orridian/osel.git"`.
+To try unreleased changes, install from source: `pip install "git+https://github.com/orridian/osel.git"`.
+
+## Pre-releases and pinning
+
+Every version on PyPI today is a pre-release (`0.1.0a2` is the newest). pip treats pre-releases as opt-in, so a few commands look as if osel is not published at all:
+
+```console
+$ pip index versions osel
+ERROR: No matching distribution found for osel
+```
+
+Add `--pre` and the versions appear:
+
+```console
+$ pip index versions osel --pre
+osel (0.1.0a2)
+Available versions: 0.1.0a2, 0.1.0a1
+```
+
+`pip install osel` works today only because no final release exists yet. Once one is published, `pip install osel` installs that final release and **skips newer alphas**, so pick the command that matches what you want:
+
+| Command | Today (only pre-releases) | After a final release |
+|---|---|---|
+| `pip install osel` | installs the newest alpha | installs the newest final release, not a newer alpha |
+| `pip install --pre osel` | installs the newest alpha | installs the newest version, alpha or final |
+| `pip install "osel==0.1.0a2"` | installs exactly that version | installs exactly that version |
+
+Use `--pre` when you want the newest alpha. Pin the exact version (`osel==0.1.0a2`) when you need a repeatable install, for example in CI or for a baseline you will compare later.
 
 If `osel` isn't found after installing, the virtual environment probably isn't active. You can always use `python -m osel ...` instead.
 
