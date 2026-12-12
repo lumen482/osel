@@ -9,7 +9,7 @@ osel is **alpha** software. These are the limitations we know about. If you hit 
 
 ## Statistics
 
-- The percentile bootstrap is unreliable below about 30 scored examples (osel warns), and can be too narrow for binary metrics near 0 or 1.
+- The percentile bootstrap is unreliable below about 30 scored examples (osel warns), and can be too narrow for binary metrics near 0 or 1. For pass/fail metrics, use `--paired-method auto` (exact interval; see [Statistics](statistics.md)). Graded metrics still use the bootstrap.
 - Examples are assumed independent. Near-duplicates make intervals too narrow.
 - No correction is made for comparing many metrics.
 - Randomness *inside your system* (sampling, nondeterministic models) is not captured by a single run. Run it several times.

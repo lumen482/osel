@@ -116,6 +116,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
     cmp = compare_runs(
         store.load(args.baseline), store.load(args.current),
         allow_incompatible=args.allow_incompatible,
+        paired_method=args.paired_method,
     )
     _out(to_json(cmp.to_dict()) if args.json else render_comparison(cmp))
     return EXIT_OK
@@ -164,7 +165,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         ) from exc
     baseline = store.load(str(baseline_path))
     current = store.load(args.current)
-    cmp = compare_runs(baseline, current)
+    cmp = compare_runs(baseline, current, paired_method=args.paired_method)
     regressions = find_regressions(
         cmp,
         tolerance=args.tolerance,
@@ -239,6 +240,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="show aggregate deltas even if dataset/metric versions differ (no paired stats)",
     )
     c.add_argument("--json", action="store_true")
+    c.add_argument(
+        "--paired-method", choices=["bootstrap", "auto"], default="bootstrap",
+        help="paired interval: bootstrap (default) or auto (exact interval for 0/1 metrics)",
+    )
     c.set_defaults(func=cmd_compare)
 
     rp = sub.add_parser("report", help="export a report for a run")
@@ -258,6 +263,10 @@ def build_parser() -> argparse.ArgumentParser:
     ck.add_argument(
         "--max-drop", action="append", default=[], metavar="METRIC=VALUE",
         help="per-metric allowed degradation; repeatable",
+    )
+    ck.add_argument(
+        "--paired-method", choices=["bootstrap", "auto"], default="bootstrap",
+        help="paired interval: bootstrap (default) or auto (exact interval for 0/1 metrics)",
     )
     ck.add_argument(
         "--require-ci", action="store_true",

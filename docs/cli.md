@@ -8,9 +8,9 @@ Global options: `--store DIR` (run store, default `.osel/runs`) Â· `--version` Â
 | `osel eval run CONFIG` | Run an evaluation; saves it to the store | `--output/-o FILE`, `--name`, `--json` |
 | `osel run show RUN` | Show a run summary | `--json` |
 | `osel run list` | List stored run IDs (oldest first) | |
-| `osel compare BASELINE CURRENT` | Compare two runs | `--allow-incompatible`, `--json` |
+| `osel compare BASELINE CURRENT` | Compare two runs | `--allow-incompatible`, `--paired-method bootstrap\|auto`, `--json` |
 | `osel report RUN` | Export a report | `--format json\|text\|markdown`, `--full`, `--output/-o` |
-| `osel check --baseline B --current C` | Regression gate | `--tolerance`, `--max-drop M=X`, `--max-new-errors N`, `--require-ci`, `--missing-baseline fail\|warn`, `--json` |
+| `osel check --baseline B --current C` | Regression gate | `--tolerance`, `--max-drop M=X`, `--max-new-errors N`, `--require-ci`, `--paired-method bootstrap\|auto`, `--missing-baseline fail\|warn`, `--json` |
 
 `RUN`, `BASELINE` and `CURRENT` accept a file path, a full run ID, a unique run-ID prefix, or `latest`.
 

@@ -132,6 +132,12 @@ def render_comparison(cmp: Comparison) -> str:
                 f"  {mc.metric}: failed examples {mc.baseline_n_errors} -> {mc.current_n_errors} "
                 f"(scored {mc.baseline_n} -> {mc.current_n}; means use scored examples only)"
             )
+    for mc in cmp.metrics:
+        if mc.paired_method == "exact-binary" and mc.mcnemar_p is not None:
+            lines.append(
+                f"  {mc.metric}: exact paired interval (Newcombe score); flips "
+                f"{mc.discordant_b} worse, {mc.discordant_c} better; McNemar exact p = {mc.mcnemar_p:.4g}"
+            )
     if cmp.missing_in_current:
         lines.append(f"  missing in current: {', '.join(cmp.missing_in_current)}")
     if cmp.new_in_current:
