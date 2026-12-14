@@ -9,6 +9,7 @@ Versioning: see [policies/release.md](policies/release.md).
 - `osel run list --json` prints a machine-readable array of stored runs (`run_id`, `created_at`, `name`, `path`), oldest first; an empty store prints `[]` (#26).
 - `osel eval run --quiet` prints only the saved-run line; the run record and exit code are unchanged (#2).
 - `regex_match` built-in metric: 1 if the prediction fully matches the reference regex; an invalid pattern is a metric error (#3).
+- `osel run list` now prints each run's ID, creation date and name (oldest first, existing order); a run file that cannot be read is listed with its ID and `(unreadable)` instead of crashing the listing (#25).
 
 ## [0.1.0a3] — 2026-12-13
 
