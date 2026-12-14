@@ -10,6 +10,7 @@ Exit codes (stable):
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import traceback
@@ -106,7 +107,11 @@ def cmd_run_list(args: argparse.Namespace) -> int:
     if args.json:
         rows = []
         for path in runs:
-            record = store.load(str(path))
+            try:
+                record = store.load(str(path))
+            except (OSError, ValueError):
+                rows.append({"run_id": path.stem, "unreadable": True})
+                continue
             rows.append({
                 "run_id": record.run_id,
                 "created_at": record.created_at,
@@ -119,7 +124,18 @@ def cmd_run_list(args: argparse.Namespace) -> int:
         _out(f"No runs stored in {store.root}")
         return EXIT_OK
     for p in runs:
-        _out(p.stem)
+        # One line per run: `<run id>  <created_at>  <name>` (#25). An
+        # unreadable file still lists its ID instead of crashing the listing.
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            created_at = data.get("created_at", "") if isinstance(data, dict) else ""
+            name = data.get("name", "") if isinstance(data, dict) else ""
+        except (OSError, ValueError):
+            _out(f"{p.stem}  (unreadable)")
+            continue
+        created_at = created_at if isinstance(created_at, str) else ""
+        name = name if isinstance(name, str) else ""
+        _out(f"{p.stem}  {created_at}  {name}".rstrip())
     return EXIT_OK
 
 
