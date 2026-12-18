@@ -7,7 +7,7 @@ GitHub Action exactly as an outside project would.
 ## Walkthrough (expected outputs verified in OSEL's test suite)
 
 ```bash
-pip install "osel==0.1.0a2"
+pip install "osel==0.1.0a3"
 cd evals
 osel eval run config.yaml --output baseline.json     # abs_error 0.0, exact_match 1.0, 6 examples
 git add baseline.json && git commit -m "Add evaluation baseline"

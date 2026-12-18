@@ -2,7 +2,7 @@
 
 **`osel`: define an evaluation, run it, record exactly what produced the result, compare it with a baseline, and fail CI on regressions. Local-first, file-based, no account needed.**
 
-> **Status: alpha (`0.1.0a2`).** Interfaces may change before 1.0. Install with `pip install osel`. OSEL is the flagship initiative of [Orridian](https://orridian.github.io).
+> **Status: alpha (`0.1.0a3`).** Interfaces may change before 1.0. Install with `pip install osel`. OSEL is the flagship initiative of [Orridian](https://orridian.github.io).
 
 ## What it does
 

@@ -58,3 +58,7 @@ Documentation, testing, triage, design and community work are real contributions
 ## 8. Never post secrets
 
 Never put API keys, passwords, private datasets or personal information in issues, PRs or test fixtures.
+
+## 9. License of contributions
+
+OSEL is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the MIT license, as GitHub's Terms of Service already provide ("inbound = outbound"). The license checkbox in the PR template is a reminder, and an unticked box does not block a merge. Only submit work you wrote or have the right to share under MIT.

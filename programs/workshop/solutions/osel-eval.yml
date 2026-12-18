@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       # Pin the release you tested (0.1.0a2 or newer has the `n` column shown in the solutions).
-      - run: pip install "osel==0.1.0a2"
+      - run: pip install "osel==0.1.0a3"
       - name: Evaluate the candidate
         working-directory: evals
         run: osel eval run config_v2.yaml --output current.json

@@ -2,7 +2,7 @@
 
 For a team lead, platform engineer, research group or teacher deciding whether to use osel inside an
 organization. It links to the user docs rather than repeating them, and adds what an internal review needs.
-osel is **alpha** software (0.1.0a2). No organization is known to use it in production; this package exists to
+osel is **alpha** software (0.1.0a3). No organization is known to use it in production; this package exists to
 make a first internal evaluation easy and honest.
 
 | Topic | File |

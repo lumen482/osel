@@ -5,6 +5,7 @@
 | Name | Version | Better | Definition |
 |---|---|---|---|
 | `exact_match` | 1 | higher | 1 if prediction == reference. Strings are compared after stripping whitespace; `normalize: true` also lower-cases and collapses spaces |
+| `regex_match` | 1 | higher | 1 if `re.fullmatch(reference, str(prediction))` matches. The reference is a regex pattern; an invalid pattern is a metric error |
 | `contains` | 1 | higher | 1 if the (normalized) reference string appears in the prediction |
 | `token_f1` | 1 | higher | Token-overlap F1 over lower-cased whitespace tokens. Both empty = 1 |
 | `abs_error` | 1 | lower | \|prediction − reference\| for numeric values |

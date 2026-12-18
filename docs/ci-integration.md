@@ -3,7 +3,7 @@
 ## GitHub Actions (composite action)
 
 ```yaml
-- uses: orridian/osel/integrations/github-action@v0.1.0a2
+- uses: orridian/osel/integrations/github-action@v0.1.0a3
   with:
     config: evals/config.yaml
     baseline: evals/baseline.json
@@ -39,7 +39,7 @@ osel-check:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
-    - python -m pip install "osel==0.1.0a2"   # pin the version you tested with
+    - python -m pip install "osel==0.1.0a3"   # pin the version you tested with
     - osel eval run evals/config.yaml --output current.json
     - osel check --baseline evals/baseline.json --current current.json --max-drop exact_match=0.01
   artifacts:

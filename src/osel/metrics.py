@@ -68,6 +68,29 @@ class ExactMatch:
         return float(prediction == ref)
 
 
+class RegexMatch:
+    """1.0 if ``re.fullmatch(reference, str(prediction))`` matches, else 0.0.
+
+    The reference is a regular-expression pattern, not literal text. A pattern
+    that cannot be compiled is a metric error, never a silent non-match.
+    """
+
+    version = "1"
+    higher_is_better = True
+
+    def __init__(self, name: str = "regex_match") -> None:
+        self.name = name
+
+    def score(self, prediction: Any, example: Example) -> float:
+        ref = _require_reference(example)
+        if not isinstance(ref, str):
+            raise MetricError("regex_match requires a string reference pattern")
+        try:
+            return float(re.fullmatch(ref, str(prediction)) is not None)
+        except re.error as exc:
+            raise MetricError(f"regex_match has an invalid pattern: {exc}") from exc
+
+
 class Contains:
     """1.0 if the reference string occurs in the prediction string (case-insensitive)."""
 
@@ -132,6 +155,7 @@ class AbsError:
 
 BUILTIN_METRICS: dict[str, type] = {
     "exact_match": ExactMatch,
+    "regex_match": RegexMatch,
     "contains": Contains,
     "token_f1": TokenF1,
     "abs_error": AbsError,
