@@ -111,7 +111,10 @@ def cmd_run_list(args: argparse.Namespace) -> int:
         for path in runs:
             try:
                 record = store.load(str(path))
-            except (OSError, ValueError):
+            except (OSError, ValueError, InvalidInputError):
+                # A run file that cannot be read is listed, not fatal: the
+                # store's own error type (InvalidInputError) is not a
+                # ValueError subclass, so it has to be named here (#25).
                 rows.append({"run_id": path.stem, "unreadable": True})
                 continue
             rows.append({

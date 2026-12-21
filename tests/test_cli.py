@@ -192,6 +192,34 @@ def test_internal_error_exit_3(capsys, monkeypatch) -> None:
     assert code == 3 and "internal error" in err
 
 
+def test_run_list_json_empty_store(tmp_path: Path, monkeypatch, capsys) -> None:
+    monkeypatch.chdir(tmp_path)
+    code, out, _ = run(["run", "list", "--json"], capsys)
+    assert code == 0
+    assert json.loads(out) == []
+
+
+def test_run_list_json_two_runs_oldest_first(capsys, quickstart: Path, monkeypatch) -> None:
+    monkeypatch.chdir(quickstart)
+    assert run(["eval", "run", "config.yaml", "-o", "baseline.json"], capsys)[0] == 0
+    assert run(["eval", "run", "config_v2.yaml", "-o", "current.json"], capsys)[0] == 0
+    code, out, _ = run(["run", "list", "--json"], capsys)
+    assert code == 0
+    rows = json.loads(out)
+    assert len(rows) == 2
+    assert [row["run_id"] for row in rows] == [
+        json.loads(Path("baseline.json").read_text(encoding="utf-8"))["run_id"],
+        json.loads(Path("current.json").read_text(encoding="utf-8"))["run_id"],
+    ]
+    for row in rows:
+        assert set(row) == {"run_id", "created_at", "name", "path"}
+        record = json.loads(Path(row["path"]).read_text(encoding="utf-8"))
+        assert row["name"] == record["name"]
+        assert row["created_at"] == record["created_at"]
+    assert [row["created_at"] for row in rows] == sorted(row["created_at"] for row in rows)
+
+
+
 def test_run_list_shows_name_date_and_unreadable(capsys, tmp_path: Path) -> None:
     """`osel run list` shows id, created_at and name in store order (#25)."""
     store = tmp_path / "runs"
@@ -212,6 +240,20 @@ def test_run_list_shows_name_date_and_unreadable(capsys, tmp_path: Path) -> None
     assert "2026-01-01T00:00:00" in readable[0]
     assert readable[1].startswith("20260102T000000-bbbb") and "second-run" in readable[1]
     assert any("broken" in line and "(unreadable)" in line for line in lines)
+
+    # --json keeps the same information: a row per run, and an unreadable one
+    # is marked instead of being dropped (#25).
+    code, out, _ = run(["--store", str(store), "run", "list", "--json"], capsys)
+    assert code == 0
+    rows = json.loads(out)
+    # The store validates the schema, so both hand-written files (which lack
+    # it) are marked unreadable rather than crashing the listing.
+    # store order: the broken file has no created_at, so it sorts first
+    assert rows == [
+        {"run_id": "broken", "unreadable": True},
+        {"run_id": "20260101T000000-aaaa", "unreadable": True},
+        {"run_id": "20260102T000000-bbbb", "unreadable": True},
+    ]
 
 
 def test_module_entry_point(tmp_path: Path) -> None:
