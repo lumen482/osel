@@ -5,6 +5,9 @@ Versioning: see [policies/release.md](policies/release.md).
 
 ## [Unreleased]
 
+### Fixed
+- YAML config parse errors explain that indentation must use spaces when a line is indented with a tab.
+
 ### Docs
 - **Evaluation config** lists every built-in metric, and **Metrics** has a `regex_match` example (#106).
 
