@@ -8,6 +8,12 @@ Versioning: see [policies/release.md](policies/release.md).
 ### Added
 - `osel run list` now prints each run's ID, creation date and name (oldest first, existing order); a run file that cannot be read is listed with its ID and `(unreadable)` instead of crashing the listing (#25).
 
+### Fixed
+- YAML config parse errors explain that indentation must use spaces when a line is indented with a tab.
+
+### Docs
+- **Evaluation config** lists every built-in metric, and **Metrics** has a `regex_match` example (#106).
+
 ## [0.1.0a7] — 2026-12-23
 
 ### Added

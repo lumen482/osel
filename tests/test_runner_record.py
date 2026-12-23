@@ -118,3 +118,35 @@ def test_check_help_documents_every_option(capsys):
     out = capsys.readouterr().out
     assert "baseline run: ID, prefix" in out
     assert "baseline does not exist yet" in out
+
+
+@pytest.mark.parametrize(
+    ("suffix", "contents", "expects_hint"),
+    [
+        (".yml", "metrics:\n\t- exact_match\n", True),
+        (".yaml", "metrics:\n \t- exact_match\n", True),
+        (".yaml", 'name: "label\twith tab"\nmetrics: [', False),
+        (".json", '{\t"metrics": [', False),
+    ],
+)
+def test_config_parse_errors_explain_tab_indentation(
+    tmp_path: Path, suffix: str, contents: str, expects_hint: bool
+) -> None:
+    path = tmp_path / f"config{suffix}"
+    path.write_text(contents, encoding="utf-8")
+
+    with pytest.raises(InvalidInputError, match="cannot parse config") as error:
+        load_config(path)
+
+    assert ("YAML does not allow tab indentation" in str(error.value)) is expects_hint
+
+
+def test_config_allows_tab_in_quoted_value(tmp_path: Path) -> None:
+    path = tmp_path / "config.yml"
+    path.write_text(
+        'name: "label\twith tab"\ndataset: data.jsonl\npredictions: predictions.jsonl\n'
+        "metrics: [exact_match]\n",
+        encoding="utf-8",
+    )
+
+    assert load_config(path).name == "label\twith tab"

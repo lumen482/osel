@@ -32,7 +32,7 @@ Global options: `--store DIR` (run store, default `.osel/runs`) Â· `--version` Â
 
 `osel report RUN --format csv` prints one row per example: `id`, one column per metric (empty cell when not scored), and `errors` (error count), using standard CSV escaping for commas, quotes and newlines. IDs are written unchanged, so a spreadsheet may treat an ID that starts with `=`, `+`, `-` or `@` as a formula: import the `id` column as text when the dataset comes from someone else.
 
-`osel run list --json` prints a JSON array, oldest run first, of objects with `run_id`, `created_at`, `name`, and `path` (the run file in the store). An empty store prints `[]`. The text form is unchanged: one run ID per line, or a "No runs stored" message.
+`osel run list --json` prints a JSON array, oldest run first, of objects with `run_id`, `created_at`, `name`, and `path` (the run file in the store). An empty store prints `[]`. The text form prints one run per line, or a "No runs stored" message.
 
 ## Exit codes
 

@@ -29,3 +29,17 @@ Unknown keys are rejected.
 
 !!! note "Secrets"
     Config values under keys that look secret (`api_key`, `token`, `password`, `secret`, `auth`, …) and values that look like common API keys are replaced with `[REDACTED]` in run records. Environment variables are never recorded. Even so, don't put secrets in configs; read them from the environment inside your system function.
+
+YAML indentation must use spaces. If a YAML file fails to parse and a
+line starts with a tab, replace the indentation tabs with spaces and
+check the parser location in the error message.
+
+## Built-in metrics
+
+Use these names in `metrics`. All of them need a `reference`. See [Metrics](metrics.md) for the exact definitions and for writing your own.
+
+- `exact_match`: 1 if the prediction equals the reference.
+- `regex_match`: 1 if the whole prediction matches the regex in the reference ([example](metrics.md#regex_match-example)).
+- `contains`: 1 if the reference text appears in the prediction, ignoring case.
+- `token_f1`: word overlap (F1) between the prediction and the reference.
+- `abs_error`: absolute difference between two numbers; lower is better.

@@ -17,6 +17,29 @@ description: "The metrics osel includes (exact match, regex, contains, token F1,
 
 All built-ins need a `reference`. Examples without one are recorded as metric errors, not silently skipped.
 
+### `regex_match` example
+
+Use `regex_match` when any answer in the right format is correct, such as a date. The `reference` in the dataset is the pattern. JSON needs each backslash doubled:
+
+```json
+{"id": "d1", "input": "When does the order ship? Answer as YYYY-MM-DD.", "reference": "\\d{4}-\\d{2}-\\d{2}"}
+```
+
+```yaml
+dataset: data.jsonl
+predictions: predictions.jsonl
+metrics:
+  - regex_match
+```
+
+| Prediction | Score | Why |
+|---|---|---|
+| `2026-12-23` | 1 | The whole prediction matches |
+| `It ships on 2026-12-23` | 0 | There is text around the date |
+| `23/12/2026` | 0 | The format is different |
+
+The whole prediction must match, including spaces and line breaks. To accept other text on the same line, put `.*` on both sides of the pattern.
+
 ## Writing a custom metric
 
 A metric is any object with `name`, `version`, `higher_is_better` and `score(prediction, example) -> float`:

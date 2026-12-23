@@ -64,7 +64,13 @@ def _parse_file(path: Path) -> Any:
             return _jsonio.loads(text)
         return yaml.safe_load(text)
     except (ValueError, RecursionError, yaml.YAMLError) as exc:
-        raise InvalidInputError(f"cannot parse config {path}: {exc}") from exc
+        hint = ""
+        if isinstance(exc, yaml.YAMLError) and any(
+            "\t" in line[: len(line) - len(line.lstrip(" \t"))]
+            for line in text.splitlines()
+        ):
+            hint = "\nYAML does not allow tab indentation; use spaces."
+        raise InvalidInputError(f"cannot parse config {path}: {exc}{hint}") from exc
 
 
 def config_from_mapping(raw: Any, base_dir: Path) -> EvalConfig:
