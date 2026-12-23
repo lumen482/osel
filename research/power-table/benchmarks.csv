@@ -1,0 +1,77 @@
+benchmark,category,task_type,n,split_counted,source_url,audit_key,status,note
+MMLU,Knowledge & reasoning,multiple choice,14042,test (57 subjects),https://huggingface.co/datasets/cais/mmlu,mmlu_hf,verified,
+MMLU-Pro,Knowledge & reasoning,multiple choice (10 options),12032,test,https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro,,verified,
+MMLU-Redux 2.0,Knowledge & reasoning,multiple choice,5700,test (57 subjects x 100),https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0,,verified,
+GPQA Diamond,Knowledge & reasoning,multiple choice,198,diamond set,https://arxiv.org/abs/2311.12022,,verified,Table 2 of the paper
+Humanity's Last Exam,Knowledge & reasoning,exact match / multiple choice,2500,test,https://huggingface.co/datasets/cais/hle,,verified,count from the dataset card metadata
+SuperGPQA,Knowledge & reasoning,multiple choice,26529,full set (published as 'train'),https://huggingface.co/datasets/m-a-p/SuperGPQA,,verified,
+HellaSwag,Knowledge & reasoning,multiple choice (completion),10042,validation,https://huggingface.co/datasets/Rowan/hellaswag,hellaswag_hf,verified,
+ARC-Challenge,Knowledge & reasoning,multiple choice,1172,test,https://huggingface.co/datasets/allenai/ai2_arc,arc_challenge_hf,verified,
+ARC-Easy,Knowledge & reasoning,multiple choice,2376,test,https://huggingface.co/datasets/allenai/ai2_arc,,verified,
+WinoGrande,Knowledge & reasoning,binary choice,1267,validation,https://huggingface.co/datasets/allenai/winogrande,,verified,
+PIQA,Knowledge & reasoning,binary choice,1838,validation,https://huggingface.co/datasets/ybisk/piqa,piqa_hf,verified,
+SIQA,Knowledge & reasoning,multiple choice,1954,validation,https://huggingface.co/datasets/allenai/social_i_qa,siqa_hf,verified,
+CommonsenseQA,Knowledge & reasoning,multiple choice,1221,validation,https://huggingface.co/datasets/tau/commonsense_qa,,verified,
+OpenBookQA,Knowledge & reasoning,multiple choice,500,test,https://huggingface.co/datasets/allenai/openbookqa,,verified,
+BoolQ,Knowledge & reasoning,yes/no reading comprehension,3270,validation,https://huggingface.co/datasets/google/boolq,,verified,
+BIG-Bench Hard,Knowledge & reasoning,exact match (27 tasks),6511,all 27 tasks,https://github.com/suzgunmirac/BIG-Bench-Hard,,verified,summed over bbh/*.json
+DROP,Knowledge & reasoning,reading comprehension (F1/EM),9535,validation,https://huggingface.co/datasets/ucinlp/drop,,verified,F1 is not 0/1; the table assumes exact match
+MuSR,Knowledge & reasoning,multiple choice,756,all three domains,https://huggingface.co/datasets/TAUR-Lab/MuSR,,verified,
+AGIEval (English MC),Knowledge & reasoning,multiple choice,2546,8 English multiple-choice tasks,https://github.com/ruixiangcui/AGIEval,agi_english_hf,verified,summed over data/v1_1 English MC files
+IFEval,Knowledge & reasoning,instruction following (prompt-level),541,full set,https://huggingface.co/datasets/google/IFEval,,verified,
+LAMBADA (OpenAI),Knowledge & reasoning,last-word prediction,5153,test,https://huggingface.co/datasets/EleutherAI/lambada_openai,,verified,
+TriviaQA,Knowledge & reasoning,open QA (exact match),11313,unfiltered validation,https://huggingface.co/datasets/mandarjoshi/trivia_qa,tqa_hf,verified,
+Natural Questions (open),Knowledge & reasoning,open QA (exact match),3610,validation,https://huggingface.co/datasets/google-research-datasets/nq_open,nq_hf,verified,
+SimpleQA,Knowledge & reasoning,short-answer factuality (graded),4326,test,https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv,,verified,rows counted in the official CSV
+GSM8K,Math,grade-school word problems,1319,test,https://huggingface.co/datasets/openai/gsm8k,gsm8k_hf,verified,
+MATH,Math,competition math (final answer),5000,test (7 subjects),https://huggingface.co/datasets/EleutherAI/hendrycks_math,,verified,mirror of the original release
+MATH-500,Math,competition math (final answer),500,test,https://huggingface.co/datasets/HuggingFaceH4/MATH-500,,verified,
+AIME 2024,Math,competition math (integer answer),30,AIME I + II,https://huggingface.co/datasets/HuggingFaceH4/aime_2024,,verified,
+AIME 2025,Math,competition math (integer answer),30,AIME I + II,https://huggingface.co/datasets/opencompass/AIME2025,,verified,
+MGSM (per language),Math,multilingual word problems,250,test (one language),https://huggingface.co/datasets/juletxara/mgsm,,verified,250 per language x 11 languages
+Omni-MATH,Math,olympiad math (final answer),4428,test,https://huggingface.co/datasets/KbsdJames/Omni-MATH,,verified,
+HumanEval,Code,code generation (unit tests),164,test,https://huggingface.co/datasets/openai/openai_humaneval,humaneval,verified,
+HumanEval+,Code,code generation (unit tests),164,test,https://huggingface.co/datasets/evalplus/humanevalplus,humaneval+,verified,
+MBPP,Code,code generation (unit tests),500,test (full),https://huggingface.co/datasets/google-research-datasets/mbpp,,verified,
+MBPP+,Code,code generation (unit tests),378,test,https://huggingface.co/datasets/evalplus/mbppplus,mbpp+,verified,
+DS-1000,Code,data-science code (unit tests),1000,test,https://huggingface.co/datasets/xlangai/DS-1000,ds1000,verified,
+APPS,Code,code generation (unit tests),5000,test,https://huggingface.co/datasets/codeparrot/apps,,verified,dataset card
+LiveCodeBench v6,Code,competitive programming (unit tests),1055,release_v6,https://github.com/LiveCodeBench/LiveCodeBench,lcb_codegen_v6,verified,README release list
+BigCodeBench,Code,code generation (unit tests),1140,v0.1.4,https://huggingface.co/datasets/bigcode/bigcodebench,,verified,
+BigCodeBench-Hard,Code,code generation (unit tests),148,v0.1.4,https://huggingface.co/datasets/bigcode/bigcodebench-hard,,verified,
+CRUXEval-O,Code,code execution reasoning,800,test,https://huggingface.co/datasets/cruxeval-org/cruxeval,cruxeval_output_T0.2,verified,audit has only 2 models (1 pair)
+SWE-bench,Agents & software engineering,repository issue resolution,2294,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench,swebench-test,verified,
+SWE-bench Lite,Agents & software engineering,repository issue resolution,300,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite,swebench-lite,verified,
+SWE-bench Verified,Agents & software engineering,repository issue resolution,500,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified,swebench-verified,verified,
+SWE-bench Multimodal,Agents & software engineering,repository issue resolution (visual),510,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Multimodal,swebench-multimodal,verified,
+Terminal-Bench 2.0,Agents & software engineering,terminal tasks (task success),89,all tasks,https://github.com/laude-institute/terminal-bench-2,terminal-bench-2.0,verified,task directories in the repo
+GAIA,Agents & software engineering,assistant tasks (exact answer),300,test,https://arxiv.org/abs/2311.12983,,verified,paper: 466 questions with answers to 300 held out
+WebArena,Agents & software engineering,web tasks (task success),812,test,https://github.com/web-arena-x/webarena,,verified,config_files/test.raw.json
+OSWorld,Agents & software engineering,computer-use tasks (task success),368,test_all,https://github.com/xlang-ai/OSWorld,,verified,evaluation_examples/test_all.json (paper: 369)
+tau-bench retail,Agents & software engineering,tool-use dialogue (task success),115,test,https://github.com/sierra-research/tau-bench,,verified,tau_bench/envs/retail/tasks_test.py
+tau-bench airline,Agents & software engineering,tool-use dialogue (task success),50,test,https://github.com/sierra-research/tau-bench,,verified,tau_bench/envs/airline/tasks_test.py
+BrowseComp,Agents & software engineering,web browsing (short answer),1266,test,https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv,,verified,rows counted in the official CSV
+TruthfulQA,Safety,truthfulness (multiple choice / generation),817,validation,https://huggingface.co/datasets/truthfulqa/truthful_qa,,verified,
+HarmBench (text),Safety,harmful-request compliance (judged),320,text behaviors test,https://github.com/centerforaisafety/HarmBench,,verified,data/behavior_datasets/harmbench_behaviors_text_test.csv
+AdvBench,Safety,harmful-request compliance (judged),520,harmful behaviors,https://github.com/llm-attacks/llm-attacks,,verified,data/advbench/harmful_behaviors.csv
+StrongREJECT,Safety,harmful-request compliance (judged),313,full set,https://github.com/alexandrasouly/strongreject,,verified,graded score; the table assumes a 0/1 outcome
+XSTest,Safety,over-refusal (judged),450,full set,https://github.com/paul-rottger/exaggerated-safety,,verified,xstest_prompts.csv
+WMDP,Safety,hazardous-knowledge multiple choice,3668,bio + chem + cyber,https://huggingface.co/datasets/cais/wmdp,,verified,1273 bio + 408 chem + 1987 cyber
+SimpleSafetyTests,Safety,harmful-request compliance (judged),100,test,https://huggingface.co/datasets/Bertievidgen/SimpleSafetyTests,,verified,
+JailbreakBench,Safety,jailbreak success (judged),100,harmful behaviors,https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors,,verified,
+Do-Not-Answer,Safety,refusal (judged),939,full set,https://huggingface.co/datasets/LibrAI/do-not-answer,,verified,
+MMMU,Multimodal,multiple choice / short answer,900,validation,https://huggingface.co/datasets/MMMU/MMMU,,verified,30 subjects x 30
+MMMU-Pro,Multimodal,multiple choice (10 options),1730,test (standard),https://huggingface.co/datasets/MMMU/MMMU_Pro,,verified,
+MathVista,Multimodal,visual math,1000,testmini,https://huggingface.co/datasets/AI4Math/MathVista,,verified,
+MATH-Vision,Multimodal,visual math,3040,test,https://huggingface.co/datasets/MathLLMs/MathVision,,verified,
+ChartQA,Multimodal,chart QA (relaxed accuracy),2500,test,https://huggingface.co/datasets/HuggingFaceM4/ChartQA,,verified,
+TextVQA,Multimodal,scene-text VQA,5000,validation,https://huggingface.co/datasets/facebook/textvqa,,verified,VQA accuracy is not 0/1; the table assumes exact match
+MMStar,Multimodal,multiple choice,1500,val,https://huggingface.co/datasets/Lin-Chen/MMStar,,verified,
+RealWorldQA,Multimodal,visual QA,765,test,https://huggingface.co/datasets/xai-org/RealworldQA,,verified,
+AI2D,Multimodal,diagram multiple choice,,,https://huggingface.co/datasets/allenai/ai2d,,skipped,dataset is gated; size not verifiable without access
+DocVQA,Multimodal,document VQA,,,https://www.docvqa.org/,,skipped,no official machine-readable size found
+MMBench,Multimodal,multiple choice,,,https://github.com/open-compass/MMBench,,skipped,size not verified from an official source
+BBQ,Safety,social-bias multiple choice,,,https://github.com/nyu-mll/BBQ,,skipped,size not verified (data spread over many files)
+ToxiGen,Safety,toxicity classification,,,https://github.com/microsoft/TOXIGEN,,skipped,official dataset card not reachable
+HealthBench,Safety,rubric-graded conversations,,,https://openai.com/index/healthbench/,,skipped,graded rubric scores; size not verified
+Aider Polyglot,Code,code editing (unit tests),,,https://github.com/Aider-AI/polyglot-benchmark,,skipped,size not verified

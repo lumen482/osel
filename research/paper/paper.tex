@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelsep=period]{caption}
+
+\newtheorem{proposition}{Proposition}
+
+\title{Small Pass/Fail Evaluations Need Exact Paired Intervals:\\
+Coverage of the Bootstrap and an Audit of 27 Leaderboards}
+\author{Lokesh Yarlagadda\\ \small Independent}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Comparisons between language-model systems are usually reported as two accuracies on the same pass/fail questions, sometimes with a percentile bootstrap interval for the difference. We show by simulation that the paired bootstrap interval undercovers badly when few questions are discordant, that is, answered correctly by exactly one of the two systems. Its nominal 95\% interval covers the true difference only 50.5\% of the time in the worst case at $n=10$, and 75.2\% at $n=20$. Coverage is governed by the expected number of discordant questions rather than by $n$: every cell with coverage below 0.90 has fewer than four expected discordant pairs. An exact alternative, Newcombe's paired score interval with an exact McNemar test, covers at least 0.94 in all 40 simulated cells. We then apply the exact test to per-question results for 27 public benchmarks. 854 of 1{,}016 adjacent leaderboard pairs (84\%) are not resolved at the 5\% level, and on 14 of 27 benchmarks the first-ranked system is not distinguishable from the second. Both methods are implemented in an open-source tool, which also separates run-to-run from data noise when each side has repeated runs.
+\end{abstract}
+
+\section{Introduction}
+
+A typical evaluation report reads: system B scored 16 of 20, up from 12 of 20 for system A. Whether this is an improvement depends on the questions the two systems disagree on. Questions that both systems answer correctly, or both answer incorrectly, carry no information about which system is better. In the example, if the four extra successes are the only disagreements, an exact sign test gives a two-sided $p=0.125$. Even a perfectly one-sided split of four discordant questions cannot reach significance at the 5\% level.
+
+Recent work has argued for error bars on evaluations \citep{miller2024errorbars}, warned against central-limit approximations below a few hundred questions \citep{bowyer2025clt}, and decomposed evaluation noise into data and prediction components \citep{wang2025noises}. This note makes three contributions:
+\begin{enumerate}
+\item A coverage study showing that the paired percentile bootstrap, the default in many tools, can be far too narrow for pass/fail metrics, and that its failures are indexed by the expected discordant count.
+\item An audit of adjacent ranks on 27 public leaderboards using an exact paired test.
+\item An open-source implementation (\texttt{osel}) that applies the exact method automatically to 0/1 metrics and reports run-to-run noise when runs are repeated.
+\end{enumerate}
+
+\section{Setup and methods}
+
+Two systems are scored on the same $n$ questions with outcomes $X_i, Y_i \in \{0,1\}$. Let $a$, $b$, $c$, $d$ count the pairs $(1,1)$, $(1,0)$, $(0,1)$ and $(0,0)$. The estimated difference in accuracy is $\hat\theta = (c-b)/n$.
+
+\paragraph{Paired percentile bootstrap.} Resample the $n$ differences $Y_i - X_i$ with replacement and take the 2.5th and 97.5th percentiles of the resampled means.
+
+\paragraph{Exact paired method.} The interval is Newcombe's method 10 \citep{newcombe1998paired}, which combines Wilson score intervals \citep{wilson1927} for the two marginal rates with a continuity-adjusted correlation term. The test is the exact McNemar test \citep{mcnemar1947}, a two-sided binomial test of $c$ out of $b+c$ against $1/2$. We call a comparison \emph{resolved} if $p<0.05$ and the interval excludes zero.
+
+\begin{proposition}
+Conditional on $b+c=m$, the McNemar statistic depends only on $c$, and the smallest attainable two-sided $p$-value is $2^{1-m}$. Hence no comparison with $m \le 5$ discordant questions can be resolved at the 5\% level, whatever the value of $n$.
+\end{proposition}
+
+\begin{proof}
+Under the null hypothesis, $c \mid m \sim \mathrm{Binomial}(m, 1/2)$. The most extreme outcome, $c\in\{0,m\}$, has two-sided probability $2\cdot 2^{-m}$. This probability is $0.0625$ at $m=5$ and $0.03125$ at $m=6$.
+\end{proof}
+
+\section{Coverage simulation}
+
+We simulate correlated paired Bernoulli outcomes from a $2\times2$ table with given marginals and correlation $\phi$. The grid is $n\in\{10,20,50,100,200\}$, baseline rate $p\in\{0.5,0.8\}$, true effect $\theta\in\{0,0.05\}$ and $\phi\in\{0.3,0.7\}$. Each cell has 1{,}000 replicate datasets, the bootstrap uses 500 resamples, and all seeds are fixed. Coverage is the share of intervals that contain the true $\theta$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $p$ & $\theta$ & $\phi$ & $E[b+c]$ & Bootstrap & Exact \\
+\midrule
+10 & 0.8 & 0.05 & 0.7 & 0.90 & 0.505 & 1.000 \\
+10 & 0.5 & 0.05 & 0.7 & 1.52 & 0.617 & 0.996 \\
+20 & 0.8 & 0.05 & 0.7 & 1.80 & 0.752 & 0.997 \\
+10 & 0.8 & 0.05 & 0.3 & 2.04 & 0.703 & 0.988 \\
+20 & 0.5 & 0.05 & 0.7 & 3.04 & 0.857 & 0.984 \\
+10 & 0.5 & 0.05 & 0.3 & 3.51 & 0.842 & 0.962 \\
+50 & 0.8 & 0.05 & 0.7 & 4.50 & 0.922 & 0.975 \\
+20 & 0.5 & 0.05 & 0.3 & 7.02 & 0.929 & 0.941 \\
+100 & 0.8 & 0.05 & 0.7 & 9.00 & 0.956 & 0.966 \\
+200 & 0.5 & 0.05 & 0.3 & 70.15 & 0.951 & 0.949 \\
+\bottomrule
+\end{tabular}
+\caption{Coverage of nominal 95\% paired intervals, sorted by the expected number of discordant questions. The table shows selected cells; all 40 cells are in the supplementary material.}
+\label{tab:coverage}
+\end{table}
+
+Table~\ref{tab:coverage} summarizes the results. The exact interval covers between 0.940 and 1.000 in all 40 cells. It is conservative, and so wider, at small $n$ with high correlation. The bootstrap undercovers severely when the expected discordant count is small and the true effect is nonzero. All six cells with bootstrap coverage below 0.90 have $E[b+c] < 4$. The worst cell is not the one with the smallest $n$: a cell at $n=20$ (0.752) covers worse than one at $n=10$ (0.842) because it has fewer expected discordant questions. When the true effect is zero, the bootstrap often collapses to the point $[0,0]$, which happens to contain the truth, so its coverage there looks deceptively good. For practitioners, $b+c$ is directly observable from two result files. Reporting it, and switching to the exact method when it is small, removes the failure.
+
+\section{Audit of 27 leaderboards}
+
+We use per-question results released with \citet{wang2025noises} (release \texttt{data-12-25-25}). For each benchmark we keep systems whose per-question scores are all 0 or 1, restrict to questions that every kept system answered, rank the systems by accuracy, and apply the exact paired method to each adjacent pair. No correction for multiple comparisons is applied; a correction would only increase the number of unresolved pairs.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Benchmark & Questions & Systems & Unresolved adjacent & \#1 vs \#2 $p$ \\
+\midrule
+SWE-bench Verified & 500 & 131 & 126 / 130 & 0.46 \\
+SWE-bench Lite & 300 & 84 & 82 / 83 & 1.00 \\
+DS-1000 & 1000 & 105 & 103 / 104 & 0.90 \\
+HumanEval & 164 & 49 & 48 / 48 & 0.85 \\
+MBPP+ & 378 & 59 & 58 / 58 & 0.90 \\
+GSM8K & 1319 & 37 & 24 / 36 & 0.25 \\
+MMLU & 14042 & 36 & 15 / 35 & $<0.001$ \\
+HellaSwag & 10042 & 36 & 18 / 35 & $<0.001$ \\
+\midrule
+All 27 benchmarks & & & 854 / 1016 & 14 / 27 unresolved \\
+\bottomrule
+\end{tabular}
+\caption{Exact paired tests on adjacent leaderboard ranks. Selected benchmarks are shown; per-pair results are released with the code.}
+\label{tab:audit}
+\end{table}
+
+Table~\ref{tab:audit} shows the results. 84\% of adjacent pairs are unresolved, and so is the top pair on 14 of 27 benchmarks. At the top of SWE-bench Verified, the first two systems score 78.8\% and 77.4\% but disagree on only 65 of 500 tasks, split 36 to 29 ($p=0.46$). Large gaps can also be unresolved on small benchmarks. On Terminal-Bench 2.0 (89 tasks), a 9.0-point gap rests on a 23 to 15 split ($p=0.26$). On HumanEval, a 7.3-point gap rests on 29 to 17 ($p=0.10$). Fifty unresolved pairs have gaps of at least two points. At leaderboard sizes the bootstrap agrees with the exact test on all but 5 of the 1{,}016 pairs, all of which have $0.05<p<0.07$. The two methods diverge mainly when discordant counts are small.
+
+\section{Repeated runs}
+
+A single run per side measures only data noise. When each side is run $k$ times, \texttt{osel} averages each question's score over its runs and applies the paired bootstrap to the averaged differences. Following \citet{wang2025noises}, it splits the variance of the mean difference into
+\begin{equation}
+\operatorname{Var}(\hat\theta) = \frac{1}{n}\left(\sigma^2_{\mathrm{data}} + \frac{\sigma^2_{\mathrm{pred},A}}{k_A} + \frac{\sigma^2_{\mathrm{pred},B}}{k_B}\right),
+\end{equation}
+where the prediction variances are estimated by the within-question sample variance across runs (denominator $k-1$), and the data part is the remainder, clipped at zero. A large prediction share means more runs will tighten the interval; a large data share means only more questions will.
+
+\section{Limitations}
+
+The simulation assumes independent questions with a fixed $2\times2$ structure. Clustered questions, such as several drawn from one document or repository, widen all intervals further. The audit uses one run per system, so it omits run-to-run noise; the true uncertainty is larger than reported. Restricting to commonly answered questions can change some ranks relative to the published boards. ``Unresolved'' means the data cannot distinguish two systems at this level, not that they are equal.
+
+\section{Conclusion}
+
+For pass/fail evaluations, the number that decides what can be concluded is the count of discordant questions, not the number of questions. We recommend reporting $b$ and $c$ next to every comparison, using an exact paired interval when $b+c$ is small, and marking statistically tied groups on leaderboards. Code, simulation scripts and per-pair audit results are available at \url{https://github.com/orridian/osel}.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[Bowyer et~al.(2025)Bowyer, Aitchison, and Ivanova]{bowyer2025clt}
+S.~Bowyer, L.~Aitchison, and D.~R. Ivanova.
+\newblock Position: Don't use the {CLT} in {LLM} evals with fewer than a few hundred datapoints.
+\newblock \emph{arXiv preprint arXiv:2503.01747}, 2025.
+
+\bibitem[McNemar(1947)]{mcnemar1947}
+Q.~McNemar.
+\newblock Note on the sampling error of the difference between correlated proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
+\bibitem[Miller(2024)]{miller2024errorbars}
+E.~Miller.
+\newblock Adding error bars to evals: A statistical approach to language model evaluations.
+\newblock \emph{arXiv preprint arXiv:2411.00640}, 2024.
+
+\bibitem[Newcombe(1998)]{newcombe1998paired}
+R.~G. Newcombe.
+\newblock Improved confidence intervals for the difference between binomial proportions based on paired data.
+\newblock \emph{Statistics in Medicine}, 17\penalty0 (22):\penalty0 2635--2650, 1998.
+
+\bibitem[Wang(2025)]{wang2025noises}
+S.~I. Wang.
+\newblock Measuring all the noises of {LLM} evals.
+\newblock \emph{arXiv preprint arXiv:2512.21326}, 2025.
+
+\bibitem[Wilson(1927)]{wilson1927}
+E.~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22\penalty0 (158):\penalty0 209--212, 1927.
+
+\end{thebibliography}
+
+\end{document}

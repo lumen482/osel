@@ -128,18 +128,19 @@ def test_disjoint_ids_produce_no_paired_statistics(tmp_path: Path) -> None:
     c = _run(tmp_path, "c", {k: "a" for k in _ids(n)[5:]}, n)
     mc = compare_runs(b, c).metrics[0]
     assert mc.paired_n == 0 and mc.paired_mean_diff is None and mc.ci_excludes_zero is None
-    # Means are still compared (over different examples), so the delta is unpaired.
-    assert mc.delta == 0.0
+    # The two means cover different examples, so there is nothing to compare: not "unchanged".
+    assert mc.delta is None and mc.direction == "unknown"
 
 
-def test_partial_overlap_pairs_only_shared_ids_but_means_use_all(tmp_path: Path) -> None:
+def test_partial_overlap_compares_only_shared_ids(tmp_path: Path) -> None:
     n = 10
     b = _run(tmp_path, "b", {k: "a" for k in _ids(n)}, n)
     c = _run(tmp_path, "c", {k: ("a" if i < 4 else "x") for i, k in enumerate(_ids(n)[:6])}, n)
     mc = compare_runs(b, c).metrics[0]
     assert mc.paired_n == 6
     assert mc.paired_mean_diff == pytest.approx(-2 / 6)
-    assert mc.delta == pytest.approx(4 / 6 - 1.0)  # current mean over its 6 scored examples
+    assert mc.delta == pytest.approx(mc.paired_mean_diff)
+    assert (mc.baseline_mean, mc.current_mean) == (1.0, pytest.approx(4 / 6))  # each run's own mean
     # The missing four are caught by the error-count rule, not by the mean.
     assert any("more example" in r.reason for r in find_regressions(compare_runs(b, c)))
 

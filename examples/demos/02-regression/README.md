@@ -32,14 +32,14 @@ osel check --baseline good.json --current buggy.json     # exit 1
 ```
 
 ```text
-  abs_error: failed examples 0 -> 1 (scored 6 -> 5; means use scored examples only)
+  abs_error: failed examples 0 -> 1; compared on the 5 scored in both runs (each run's own mean: 0.0000 over 6 -> 0.4000 over 5)
 
 CHECK FAILED: 2 regression(s)
   - abs_error: 1 more example(s) failed than in baseline (0 -> 1; allowed 0)
   - within_tolerance: 1 more example(s) failed than in baseline (0 -> 1; allowed 0)
 ```
 
-Why this matters: means are computed over the examples that could be scored. A system that starts crashing on its *hardest* inputs can raise its average. osel treats any increase in failed examples as a regression (`--max-new-errors N` relaxes this).
+Why this matters: a system that starts crashing on its *hardest* inputs can raise its own average. osel compares only the examples scored in both runs, and treats any increase in failed examples as a regression (`--max-new-errors N` relaxes this).
 
 ## In GitHub Actions
 

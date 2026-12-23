@@ -26,7 +26,7 @@ inputs:
     description: "fail = regressions fail the job; warn = report only"
     default: "fail"
   osel-version:
-    description: "pip requirement for osel (e.g. 'osel==0.1.0a3')"
+    description: "pip requirement for osel (e.g. 'osel==0.1.0a7')"
     default: "osel"
 outputs:
   exit-code:

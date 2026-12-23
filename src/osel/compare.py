@@ -40,6 +40,11 @@ class MetricComparison:
     discordant_b: int | None = None
     discordant_c: int | None = None
     mcnemar_p: float | None = None
+    # True when the runs did not score the same examples. ``delta`` and ``direction`` then use only
+    # the examples scored in both; ``baseline_mean`` and ``current_mean`` stay each run's own mean.
+    scored_sets_differ: bool = False
+    paired_baseline_mean: float | None = None
+    paired_current_mean: float | None = None
 
     def degradation(self) -> float:
         """How much worse current is than baseline (positive = worse)."""
@@ -120,6 +125,12 @@ def _uninformative_ci_reason(paired: stats.PairedDifference, confidence: float) 
 def _comparison_warnings(results: list[MetricComparison], confidence: float) -> list[str]:
     out: list[str] = []
     for mc in results:
+        if mc.scored_sets_differ:
+            out.append(
+                f"metric {mc.metric!r}: the runs did not score the same examples; compared only the "
+                f"{mc.paired_n} scored in both (baseline scored {mc.baseline_n}, current {mc.current_n}). "
+                "Look at the failed examples before trusting the result"
+            )
         if mc.ci_note is not None:
             out.append(f"metric {mc.metric!r}: {mc.ci_note}; treat its interval as not informative")
         elif mc.paired_method == "exact-binary":
@@ -174,7 +185,8 @@ def compare_runs(
 ) -> Comparison:
     """Compare two runs. Raises IncompatibleRunsError unless allow_incompatible is set.
 
-    Paired statistics are computed only for compatible runs, over example IDs scored in both.
+    Paired statistics are computed only for compatible runs, over example IDs scored in both. For
+    compatible runs ``delta`` and ``direction`` describe those same examples.
 
     ``paired_method``: ``"bootstrap"`` (default, unchanged behaviour) uses a seeded percentile
     bootstrap for every metric. ``"auto"`` uses the exact method (Newcombe score interval plus
@@ -221,6 +233,17 @@ def compare_runs(
             ids = sorted(set(b_scores) & set(c_scores))
             b_vals = [b_scores[k] for k in ids]
             c_vals = [c_scores[k] for k in ids]
+            if ids:
+                mc.paired_baseline_mean = math.fsum(b_vals) / len(ids)
+                mc.paired_current_mean = math.fsum(c_vals) / len(ids)
+            if set(b_scores) != set(c_scores):
+                # Each run's own mean covers different examples here, so their difference can even
+                # point the wrong way. Compare like with like, or say nothing.
+                mc.scored_sets_differ = True
+                mc.delta = (
+                    math.fsum(c - b for b, c in zip(b_vals, c_vals, strict=True)) / len(ids) if ids else None
+                )
+                mc.direction = _direction(mc.delta, hib)
             binary = stats.is_binary(b_vals) and stats.is_binary(c_vals)
             if paired_method == "auto" and binary:
                 exact = stats.paired_binary(b_vals, c_vals, confidence=conf)
@@ -261,6 +284,10 @@ def compare_runs(
         results.append(mc)
 
     warnings = _comparison_warnings(results, conf)
+    if baseline.run_id == current.run_id:
+        warnings.append(
+            f"baseline and current are the same run ({baseline.run_id}); nothing was compared"
+        )
     if hint_binary:
         warnings.append(
             f"metric(s) {', '.join(repr(m) for m in hint_binary)} are pass/fail (0/1); the bootstrap "
@@ -289,12 +316,25 @@ class Regression:
     reason: str
 
 
+def _holm_adjusted(metrics: list[MetricComparison]) -> dict[str, float]:
+    """Adjust all available p-values before filtering by direction or tolerance."""
+    ranked = sorted((mc.mcnemar_p, mc.metric) for mc in metrics if mc.mcnemar_p is not None)
+    adjusted: dict[str, float] = {}
+    running_max = 0.0
+    for rank, (p, name) in enumerate(ranked):
+        # The step-down procedure cannot reject a hypothesis after a non-rejection.
+        running_max = max(running_max, (len(ranked) - rank) * p)
+        adjusted[name] = min(1.0, running_max)
+    return adjusted
+
+
 def find_regressions(
     comparison: Comparison,
     *,
     tolerance: float = 0.0,
     per_metric: dict[str, float] | None = None,
     require_ci: bool = False,
+    p_adjust: str = "none",
     max_new_errors: int = 0,
 ) -> list[Regression]:
     """Return metrics that regressed.
@@ -306,10 +346,18 @@ def find_regressions(
     - more examples failed (prediction or scoring errors) than in the baseline, beyond
       ``max_new_errors``. Means are computed over scored examples only, so without this
       rule a system that crashes on hard examples could *improve* its mean;
-    - its mean degraded by more than the allowed tolerance (``tolerance``, overridden per
-      metric by ``per_metric``). With ``require_ci`` this rule also needs the paired CI to
-      exclude zero (the degradation is distinguishable from resampling noise).
+    - both runs scored examples, but none in common, so nothing could be compared;
+    - its mean over the examples scored in both runs degraded by more than the allowed
+      tolerance (``tolerance``, overridden per metric by ``per_metric``). With ``require_ci``
+      this rule also needs the paired CI to exclude zero. With ``p_adjust="holm"`` it
+      additionally needs a Holm-adjusted McNemar p-value strictly below 1 minus the
+      comparison confidence.
     """
+    if p_adjust not in ("none", "holm"):
+        raise InvalidInputError(f"Unknown p_adjust: {p_adjust!r}")
+    if p_adjust == "holm" and not require_ci:
+        raise InvalidInputError("--p-adjust holm requires --require-ci")
+    adjusted = _holm_adjusted(comparison.metrics) if p_adjust == "holm" else None
     limits = per_metric or {}
     out: list[Regression] = [
         Regression(m, float("inf"), limits.get(m, tolerance), "metric missing in current run")
@@ -334,11 +382,20 @@ def find_regressions(
                 )
             )
             continue
+        if mc.scored_sets_differ and mc.delta is None:
+            if mc.baseline_mean is not None:
+                reason = "no example was scored in both runs, so nothing could be compared"
+                out.append(Regression(mc.metric, float("inf"), allowed, reason))
+            continue
         deg = mc.degradation()
         if deg <= allowed + EPS:
             continue
         if require_ci and mc.ci_excludes_zero is not True:
             continue
+        if adjusted is not None:
+            p = adjusted.get(mc.metric)
+            if p is None or 1.0 - p <= comparison.confidence:
+                continue
         out.append(
             Regression(mc.metric, deg, allowed, f"mean degraded by {deg:.6g} (allowed {allowed:g})")
         )

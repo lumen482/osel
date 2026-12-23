@@ -12,7 +12,7 @@
 
 **Run store.** Runs are also saved to `.osel/runs/<run_id>.json`. Refer to a run by full ID, a unique prefix, `latest`, or a file path.
 
-**Comparison.** Per-metric baseline vs current means, the delta, and a *paired* bootstrap confidence interval over the examples scored in both runs. See [statistics](statistics.md).
+**Comparison.** Per-metric means, the delta, and a *paired* bootstrap confidence interval, over the examples scored in both runs. See [statistics](statistics.md).
 
 **Check.** A comparison plus thresholds. It exits with code `1` if any metric degraded by more than its allowed tolerance.
 

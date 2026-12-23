@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{# Link previews (Open Graph / Twitter card). Titles and descriptions come from each page's front matter. #}
+{% block extrahead %}
+  {% set preview_title = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else config.site_name)) | striptags %}
+  {% set preview_description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ preview_title | e }}">
+  <meta property="og:description" content="{{ preview_description | e }}">
+  {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  <meta property="og:image" content="{{ config.site_url }}assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Is the new one really better? osel compares two eval runs question by question.">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}

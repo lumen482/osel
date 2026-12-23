@@ -1,0 +1,1029 @@
+{
+  "schema_version": "1",
+  "run_id": "20261223T014615Z-562c80e0",
+  "created_at": "2026-12-23T01:46:15.083571Z",
+  "name": "v1",
+  "osel_version": "0.1.0a6",
+  "config": {
+    "name": "v1",
+    "dataset": "<memory>",
+    "metrics": [
+      "regression_gate:RecordedScore"
+    ],
+    "seed": 0,
+    "confidence": 0.95,
+    "bootstrap_samples": 1000,
+    "record_predictions": true,
+    "predictions": "<memory>"
+  },
+  "dataset": {
+    "path": "<memory>",
+    "identity": "sha256:ebb8703526e2ada6a3c4f2dfc7481b996bdec52c330f17893312641d6af3b0f9",
+    "n_examples": 120,
+    "schema_version": "1"
+  },
+  "metrics": {
+    "score": {
+      "version": "1",
+      "higher_is_better": true
+    }
+  },
+  "environment": {
+    "osel_version": "0.1.0a6",
+    "python_version": "3.14.0",
+    "python_implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "byteorder": "little",
+    "dependencies": {
+      "PyYAML": "6.0.3"
+    },
+    "git": {
+      "commit": "6fa6abc84e177f30b9296fd755c47196f1cec4bc",
+      "dirty": true
+    }
+  },
+  "statistics": {
+    "method": "percentile bootstrap of the mean",
+    "confidence": 0.95,
+    "bootstrap_samples": 1000,
+    "seed": 0
+  },
+  "aggregates": {
+    "score": {
+      "n": 120,
+      "n_errors": 0,
+      "mean": 0.8,
+      "std": 0.4016771562027471,
+      "min": 0.0,
+      "max": 1.0,
+      "ci_low": 0.725,
+      "ci_high": 0.8668749999999998,
+      "higher_is_better": true,
+      "small_sample": false
+    }
+  },
+  "examples": [
+    {
+      "id": "case-001",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-002",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-003",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-004",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-005",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-006",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-007",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-008",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-009",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-010",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-011",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-012",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-013",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-014",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-015",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-016",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-017",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-018",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-019",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-020",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-021",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-022",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-023",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-024",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-025",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-026",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-027",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-028",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-029",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-030",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-031",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-032",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-033",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-034",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-035",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-036",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-037",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-038",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-039",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-040",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-041",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-042",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-043",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-044",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-045",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-046",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-047",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-048",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-049",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-050",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-051",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-052",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-053",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-054",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-055",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-056",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-057",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-058",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-059",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-060",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-061",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-062",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-063",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-064",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-065",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-066",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-067",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-068",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-069",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-070",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-071",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-072",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-073",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-074",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-075",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-076",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-077",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-078",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-079",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-080",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-081",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-082",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-083",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-084",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-085",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-086",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-087",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-088",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-089",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-090",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-091",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-092",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-093",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-094",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-095",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-096",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-097",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-098",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-099",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-100",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-101",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-102",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-103",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-104",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-105",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-106",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-107",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-108",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-109",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-110",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-111",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-112",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-113",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-114",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-115",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-116",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-117",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-118",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    },
+    {
+      "id": "case-119",
+      "scores": {
+        "score": 1.0
+      },
+      "errors": [],
+      "prediction": 1
+    },
+    {
+      "id": "case-120",
+      "scores": {
+        "score": 0.0
+      },
+      "errors": [],
+      "prediction": 0
+    }
+  ],
+  "warnings": []
+}

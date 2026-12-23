@@ -11,6 +11,11 @@
 | `cannot import module 'my_system'` | Module not on the Python path | Add `python_path: ["."]` (relative to the config) |
 | `only N scored examples; bootstrap intervals are unreliable` | Small dataset | Add examples. Treat the intervals as rough |
 | `run reference 'abc' is ambiguous` | Prefix matches several runs | Use a longer prefix or the file path |
+| `is not an osel run; it looks like …` | `osel compare` or `osel check` was given another tool's results file, or your own scores | Run the `osel import` command it prints, then use the new file |
+| `unsupported run schema_version None` or `run file … is not valid JSON` | The file is not an osel run. Releases up to 0.1.0a6 also print this for promptfoo, lm-eval and scores files | Import it first: [promptfoo](howto-promptfoo.md), [lm-eval](howto-lm-eval.md) or [your own scores](compare-scores.md) |
+| `unsupported dataset format '.csv'` | Datasets are JSON or JSONL | For a CSV of scores, use [`osel import scores`](compare-scores.md) |
+| `unknown field(s) 'score'` | The file holds scores, not a dataset | Use [`osel import scores`](compare-scores.md) |
+| `invalid choice: 'agreement'`, `'lighteval'` or `'scores'` | Your osel is older than 0.1.0a7 | `pip install --upgrade --pre osel` |
 | `internal error` (exit 3) | A bug in osel | Re-run with `OSEL_DEBUG=1`, remove secrets, and open a bug report |
 
 ## Missing or extra prediction ids
@@ -50,7 +55,7 @@ Compare baseline 20261210T032044Z-d80f2831  ->  current 20261210T032040Z-c49628e
 
   metric            baseline   current     delta      n             paired 95% CI  result
   exact_match         1.0000    1.0000   +0.0000     39          [0.0000, 0.0000]  UNCHANGED
-  exact_match: failed examples 0 -> 1 (scored 40 -> 39; means use scored examples only)
+  exact_match: failed examples 0 -> 1; compared on the 39 scored in both runs (each run's own mean: 1.0000 over 40 -> 1.0000 over 39)
 
 CHECK FAILED: 1 regression(s)
   - exact_match: 1 more example(s) failed than in baseline (0 -> 1; allowed 0)

@@ -1,0 +1,70 @@
+benchmark,category,task_type,n,split_counted,source_url,mdd_pts_at_10pct,mdd_pts_at_15pct,mdd_pts_at_25pct,audit_key,audit_adjacent_pairs,observed_median_disagreement,mdd_pts_at_observed,median_adjacent_gap_pts,median_adjacent_gap_below_detectable
+SuperGPQA,Knowledge & reasoning,multiple choice,26529,full set (published as 'train'),https://huggingface.co/datasets/m-a-p/SuperGPQA,0.55,0.67,0.86,,,,,,
+MMLU,Knowledge & reasoning,multiple choice,14042,test (57 subjects),https://huggingface.co/datasets/cais/mmlu,0.75,0.92,1.19,mmlu_hf,35,0.2738,1.24,1.36,False
+MMLU-Pro,Knowledge & reasoning,multiple choice (10 options),12032,test,https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro,0.82,1.00,1.29,,,,,,
+TriviaQA,Knowledge & reasoning,open QA (exact match),11313,unfiltered validation,https://huggingface.co/datasets/mandarjoshi/trivia_qa,0.84,1.03,1.33,tqa_hf,35,0.1491,1.03,1.26,False
+HellaSwag,Knowledge & reasoning,multiple choice (completion),10042,validation,https://huggingface.co/datasets/Rowan/hellaswag,0.89,1.09,1.41,hellaswag_hf,35,0.0788,0.79,0.41,True
+DROP,Knowledge & reasoning,reading comprehension (F1/EM),9535,validation,https://huggingface.co/datasets/ucinlp/drop,0.92,1.12,1.45,,,,,,
+BIG-Bench Hard,Knowledge & reasoning,exact match (27 tasks),6511,all 27 tasks,https://github.com/suzgunmirac/BIG-Bench-Hard,1.11,1.36,1.75,,,,,,
+MMLU-Redux 2.0,Knowledge & reasoning,multiple choice,5700,test (57 subjects x 100),https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0,1.19,1.45,1.87,,,,,,
+LAMBADA (OpenAI),Knowledge & reasoning,last-word prediction,5153,test,https://huggingface.co/datasets/EleutherAI/lambada_openai,1.25,1.53,1.97,,,,,,
+SimpleQA,Knowledge & reasoning,short-answer factuality (graded),4326,test,https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv,1.37,1.67,2.15,,,,,,
+Natural Questions (open),Knowledge & reasoning,open QA (exact match),3610,validation,https://huggingface.co/datasets/google-research-datasets/nq_open,1.50,1.83,2.36,nq_hf,35,0.1460,1.81,1.02,True
+BoolQ,Knowledge & reasoning,yes/no reading comprehension,3270,validation,https://huggingface.co/datasets/google/boolq,1.58,1.93,2.48,,,,,,
+AGIEval (English MC),Knowledge & reasoning,multiple choice,2546,8 English multiple-choice tasks,https://github.com/ruixiangcui/AGIEval,1.79,2.18,2.81,agi_english_hf,34,0.3020,3.09,0.79,True
+Humanity's Last Exam,Knowledge & reasoning,exact match / multiple choice,2500,test,https://huggingface.co/datasets/cais/hle,1.80,2.20,2.84,,,,,,
+ARC-Easy,Knowledge & reasoning,multiple choice,2376,test,https://huggingface.co/datasets/allenai/ai2_arc,1.85,2.26,2.91,,,,,,
+SIQA,Knowledge & reasoning,multiple choice,1954,validation,https://huggingface.co/datasets/allenai/social_i_qa,2.05,2.50,3.21,siqa_hf,35,0.1192,2.23,0.26,True
+PIQA,Knowledge & reasoning,binary choice,1838,validation,https://huggingface.co/datasets/ybisk/piqa,2.11,2.58,3.31,piqa_hf,35,0.0838,1.93,0.16,True
+WinoGrande,Knowledge & reasoning,binary choice,1267,validation,https://huggingface.co/datasets/allenai/winogrande,2.55,3.11,4.00,,,,,,
+CommonsenseQA,Knowledge & reasoning,multiple choice,1221,validation,https://huggingface.co/datasets/tau/commonsense_qa,2.60,3.17,4.08,,,,,,
+ARC-Challenge,Knowledge & reasoning,multiple choice,1172,test,https://huggingface.co/datasets/allenai/ai2_arc,2.65,3.24,4.16,arc_challenge_hf,37,0.1803,3.54,0.86,True
+MuSR,Knowledge & reasoning,multiple choice,756,all three domains,https://huggingface.co/datasets/TAUR-Lab/MuSR,3.31,4.05,5.20,,,,,,
+IFEval,Knowledge & reasoning,instruction following (prompt-level),541,full set,https://huggingface.co/datasets/google/IFEval,3.91,4.80,6.16,,,,,,
+OpenBookQA,Knowledge & reasoning,multiple choice,500,test,https://huggingface.co/datasets/allenai/openbookqa,4.07,4.99,6.41,,,,,,
+GPQA Diamond,Knowledge & reasoning,multiple choice,198,diamond set,https://arxiv.org/abs/2311.12022,6.43,7.98,10.20,,,,,,
+MATH,Math,competition math (final answer),5000,test (7 subjects),https://huggingface.co/datasets/EleutherAI/hendrycks_math,1.27,1.55,2.00,,,,,,
+Omni-MATH,Math,olympiad math (final answer),4428,test,https://huggingface.co/datasets/KbsdJames/Omni-MATH,1.35,1.65,2.13,,,,,,
+GSM8K,Math,grade-school word problems,1319,test,https://huggingface.co/datasets/openai/gsm8k,2.50,3.05,3.92,gsm8k_hf,36,0.2146,3.64,1.33,True
+MATH-500,Math,competition math (final answer),500,test,https://huggingface.co/datasets/HuggingFaceH4/MATH-500,4.07,4.99,6.41,,,,,,
+MGSM (per language),Math,multilingual word problems,250,test (one language),https://huggingface.co/datasets/juletxara/mgsm,5.78,7.08,9.09,,,,,,
+AIME 2024,Math,competition math (integer answer),30,AIME I + II,https://huggingface.co/datasets/HuggingFaceH4/aime_2024,inf,inf,inf,,,,,,
+AIME 2025,Math,competition math (integer answer),30,AIME I + II,https://huggingface.co/datasets/opencompass/AIME2025,inf,inf,inf,,,,,,
+APPS,Code,code generation (unit tests),5000,test,https://huggingface.co/datasets/codeparrot/apps,1.27,1.55,2.00,,,,,,
+BigCodeBench,Code,code generation (unit tests),1140,v0.1.4,https://huggingface.co/datasets/bigcode/bigcodebench,2.69,3.28,4.22,,,,,,
+LiveCodeBench v6,Code,competitive programming (unit tests),1055,release_v6,https://github.com/LiveCodeBench/LiveCodeBench,2.80,3.41,4.39,lcb_codegen_v6,23,0.1336,3.22,1.23,True
+DS-1000,Code,data-science code (unit tests),1000,test,https://huggingface.co/datasets/xlangai/DS-1000,2.87,3.51,4.51,ds1000,104,0.2110,4.15,0.30,True
+CRUXEval-O,Code,code execution reasoning,800,test,https://huggingface.co/datasets/cruxeval-org/cruxeval,3.22,3.93,5.05,cruxeval_output_T0.2,1,0.2150,4.69,16.25,False
+MBPP,Code,code generation (unit tests),500,test (full),https://huggingface.co/datasets/google-research-datasets/mbpp,4.07,4.99,6.41,,,,,,
+MBPP+,Code,code generation (unit tests),378,test,https://huggingface.co/datasets/evalplus/mbppplus,4.70,5.73,7.39,mbpp+,58,0.2063,6.73,0.53,True
+HumanEval,Code,code generation (unit tests),164,test,https://huggingface.co/datasets/openai/openai_humaneval,7.03,8.73,11.24,humaneval,48,0.2348,10.91,0.61,True
+HumanEval+,Code,code generation (unit tests),164,test,https://huggingface.co/datasets/evalplus/humanevalplus,7.03,8.73,11.24,humaneval+,48,0.2439,11.11,0.61,True
+BigCodeBench-Hard,Code,code generation (unit tests),148,v0.1.4,https://huggingface.co/datasets/bigcode/bigcodebench-hard,7.39,9.15,11.87,,,,,,
+SWE-bench,Agents & software engineering,repository issue resolution,2294,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench,1.89,2.30,2.96,swebench-test,22,0.1275,2.13,1.59,True
+BrowseComp,Agents & software engineering,web browsing (short answer),1266,test,https://openaipublic.blob.core.windows.net/simple-evals/browse_comp_test_set.csv,2.55,3.11,4.00,,,,,,
+WebArena,Agents & software engineering,web tasks (task success),812,test,https://github.com/web-arena-x/webarena,3.20,3.90,5.01,,,,,,
+SWE-bench Multimodal,Agents & software engineering,repository issue resolution (visual),510,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Multimodal,4.03,4.94,6.35,swebench-multimodal,11,0.0941,3.91,0.59,True
+SWE-bench Verified,Agents & software engineering,repository issue resolution,500,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified,4.07,4.99,6.41,swebench-verified,130,0.1900,5.60,0.40,True
+OSWorld,Agents & software engineering,computer-use tasks (task success),368,test_all,https://github.com/xlang-ai/OSWorld,4.77,5.80,7.49,,,,,,
+GAIA,Agents & software engineering,assistant tasks (exact answer),300,test,https://arxiv.org/abs/2311.12983,5.30,6.43,8.31,,,,,,
+SWE-bench Lite,Agents & software engineering,repository issue resolution,300,test,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite,5.30,6.43,8.31,swebench-lite,83,0.1900,7.23,0.33,True
+tau-bench retail,Agents & software engineering,tool-use dialogue (task success),115,test,https://github.com/sierra-research/tau-bench,8.30,10.28,13.50,,,,,,
+Terminal-Bench 2.0,Agents & software engineering,terminal tasks (task success),89,all tasks,https://github.com/laude-institute/terminal-bench-2,9.34,11.61,15.20,terminal-bench-2.0,3,0.2022,13.56,6.74,True
+tau-bench airline,Agents & software engineering,tool-use dialogue (task success),50,test,https://github.com/sierra-research/tau-bench,inf,inf,19.86,,,,,,
+WMDP,Safety,hazardous-knowledge multiple choice,3668,bio + chem + cyber,https://huggingface.co/datasets/cais/wmdp,1.49,1.82,2.34,,,,,,
+Do-Not-Answer,Safety,refusal (judged),939,full set,https://huggingface.co/datasets/LibrAI/do-not-answer,2.97,3.62,4.66,,,,,,
+TruthfulQA,Safety,truthfulness (multiple choice / generation),817,validation,https://huggingface.co/datasets/truthfulqa/truthful_qa,3.19,3.89,5.00,,,,,,
+AdvBench,Safety,harmful-request compliance (judged),520,harmful behaviors,https://github.com/llm-attacks/llm-attacks,3.99,4.89,6.28,,,,,,
+XSTest,Safety,over-refusal (judged),450,full set,https://github.com/paul-rottger/exaggerated-safety,4.29,5.25,6.77,,,,,,
+HarmBench (text),Safety,harmful-request compliance (judged),320,text behaviors test,https://github.com/centerforaisafety/HarmBench,5.13,6.22,8.05,,,,,,
+StrongREJECT,Safety,harmful-request compliance (judged),313,full set,https://github.com/alexandrasouly/strongreject,5.19,6.30,8.14,,,,,,
+JailbreakBench,Safety,jailbreak success (judged),100,harmful behaviors,https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors,8.84,11.00,14.42,,,,,,
+SimpleSafetyTests,Safety,harmful-request compliance (judged),100,test,https://huggingface.co/datasets/Bertievidgen/SimpleSafetyTests,8.84,11.00,14.42,,,,,,
+TextVQA,Multimodal,scene-text VQA,5000,validation,https://huggingface.co/datasets/facebook/textvqa,1.27,1.55,2.00,,,,,,
+MATH-Vision,Multimodal,visual math,3040,test,https://huggingface.co/datasets/MathLLMs/MathVision,1.63,2.00,2.57,,,,,,
+ChartQA,Multimodal,chart QA (relaxed accuracy),2500,test,https://huggingface.co/datasets/HuggingFaceM4/ChartQA,1.80,2.20,2.84,,,,,,
+MMMU-Pro,Multimodal,multiple choice (10 options),1730,test (standard),https://huggingface.co/datasets/MMMU/MMMU_Pro,2.18,2.66,3.42,,,,,,
+MMStar,Multimodal,multiple choice,1500,val,https://huggingface.co/datasets/Lin-Chen/MMStar,2.34,2.86,3.67,,,,,,
+MathVista,Multimodal,visual math,1000,testmini,https://huggingface.co/datasets/AI4Math/MathVista,2.87,3.51,4.51,,,,,,
+MMMU,Multimodal,multiple choice / short answer,900,validation,https://huggingface.co/datasets/MMMU/MMMU,3.03,3.70,4.76,,,,,,
+RealWorldQA,Multimodal,visual QA,765,test,https://huggingface.co/datasets/xai-org/RealworldQA,3.29,4.02,5.17,,,,,,

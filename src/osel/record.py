@@ -10,16 +10,20 @@ replaced with ``"[REDACTED]"``.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import platform
 import re
 import shutil
 import subprocess  # noqa: S404 - used only for a fixed `git` invocation
 import sys
+import time
+import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from osel import _jsonio
 from osel.errors import InvalidInputError
 
 RUN_SCHEMA_VERSION = "1"
@@ -154,15 +158,39 @@ class RunRecord:
         }
 
 
+def _replace(tmp: Path, target: Path) -> None:
+    """Move ``tmp`` over ``target``, waiting up to about 2 seconds while another program has it open.
+
+    On Windows the move fails while anything else (an antivirus scan, an indexer, an editor) is
+    reading ``target``. The old file is never left half written.
+    """
+    for delay in (0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, None):
+        try:
+            tmp.replace(target)
+            return
+        except PermissionError as exc:
+            if delay is None:
+                raise InvalidInputError(
+                    f"cannot write {target}: it is open in another program or not writable"
+                ) from exc
+            time.sleep(delay)
+
+
 def save_run(record: RunRecord, path: str | Path) -> Path:
     p = Path(path)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(p.suffix + ".tmp")
-    tmp.write_text(
-        json.dumps(record.to_dict(), indent=2, ensure_ascii=False, sort_keys=False) + "\n",
-        encoding="utf-8",
-    )
-    tmp.replace(p)
+    text = json.dumps(record.to_dict(), indent=2, ensure_ascii=False, sort_keys=False) + "\n"
+    # A name of its own, so two processes saving to the same path never share a temporary file,
+    # and short, so it fits wherever the target name does.
+    tmp = p.with_name(f".osel-{uuid.uuid4().hex[:12]}.tmp")
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp.write_text(text, encoding="utf-8")
+        _replace(tmp, p)
+    except OSError as exc:
+        raise InvalidInputError(f"cannot write {p}: {exc.strerror or exc}") from exc
+    finally:
+        with contextlib.suppress(OSError):
+            tmp.unlink(missing_ok=True)
     return p
 
 
@@ -171,8 +199,8 @@ def load_run(path: str | Path) -> RunRecord:
     if not p.is_file():
         raise InvalidInputError(f"run file not found: {p}")
     try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        data = _jsonio.loads(p.read_text(encoding="utf-8"))
+    except ValueError as exc:
         raise InvalidInputError(f"run file {p} is not valid JSON: {exc}") from exc
     return RunRecord.from_dict(data)
 

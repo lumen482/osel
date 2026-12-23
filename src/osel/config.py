@@ -13,13 +13,13 @@ Paths are resolved relative to the config file's directory.
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 import yaml
 
+from osel import _jsonio
 from osel.errors import InvalidInputError
 
 ALLOWED_KEYS = {
@@ -61,9 +61,9 @@ def _parse_file(path: Path) -> Any:
     text = path.read_text(encoding="utf-8")
     try:
         if path.suffix.lower() == ".json":
-            return json.loads(text)
+            return _jsonio.loads(text)
         return yaml.safe_load(text)
-    except (json.JSONDecodeError, yaml.YAMLError) as exc:
+    except (ValueError, RecursionError, yaml.YAMLError) as exc:
         raise InvalidInputError(f"cannot parse config {path}: {exc}") from exc
 
 

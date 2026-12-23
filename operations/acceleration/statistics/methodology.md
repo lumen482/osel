@@ -38,7 +38,7 @@ This is the plain **percentile** bootstrap: no bias correction, no acceleration 
 
 `compare_runs` reports two different things per metric:
 
-- **`delta`** = `current_mean - baseline_mean` from the aggregates. This is **unpaired**: each mean is over that run's own scored examples, which may be different sets.
+- **`delta`** = the mean per-example difference over the examples scored in **both** runs. When both runs scored the same examples this equals `current_mean - baseline_mean`. (Up to 0.1.0a6 it was always the difference of the two runs' own means.)
 - **Paired statistics** (only for compatible runs): IDs scored in both runs, sorted; differences `d_k = current_k - baseline_k`; `paired_mean_diff = mean(d)`; CI = `bootstrap_mean_ci(d)`. `ci_excludes_zero = low > 0 or high < 0`.
 
 There is no unpaired bootstrap of the difference in means; `delta` has no interval of its own.

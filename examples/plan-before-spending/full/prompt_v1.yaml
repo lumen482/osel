@@ -1,0 +1,5 @@
+name: full-prompt-v1
+description: SYNTHETIC data written by make_data.py. No model was called.
+dataset: questions.jsonl
+predictions: answers_v1.jsonl
+metrics: [exact_match]

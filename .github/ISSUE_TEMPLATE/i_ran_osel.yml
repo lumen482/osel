@@ -1,0 +1,53 @@
+name: "I ran osel (30-second check-in)"
+description: "osel has no telemetry, so this is the only way we learn that it worked for you. Optional and public."
+title: "[check-in] "
+labels: ["used-osel"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! osel never reports anything about your runs, so this check-in is the only usage signal we get.
+        It is **public**: don't include private data, API keys, or names you can't share. Only the first two questions are required.
+  - type: checkboxes
+    id: done
+    attributes:
+      label: What worked?
+      options:
+        - label: I got results from osel (`osel eval run`, or an `osel import` of lm-eval / promptfoo results)
+          required: true
+        - label: I compared two runs (`osel compare`)
+        - label: I use `osel check` (or the GitHub Action) in CI
+        - label: I used `osel power` or `vendor/osel_paired.py`
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How often have you used osel?
+      options:
+        - "This was my first time"
+        - "A few times"
+        - "Weekly or more"
+        - "Automatically in CI"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: osel version (optional)
+      placeholder: "0.1.0a7"
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything you'd like us to know? (optional)
+      description: What you evaluated, what was confusing, what's missing.
+  - type: dropdown
+    id: listing
+    attributes:
+      label: May we list your project in ADOPTERS.md?
+      options:
+        - "No"
+        - "Yes, I'll open a PR myself"
+        - "Yes, list the public project linked below"
+  - type: input
+    id: project
+    attributes:
+      label: Public project link (only if you chose to be listed)

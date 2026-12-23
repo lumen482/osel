@@ -1,7 +1,13 @@
+---
+title: "Add osel to a project that already has its own evaluation code"
+description: "Point osel at an existing Python function, save a baseline and check for regressions in CI, without moving your code."
+---
 
 # Add OSEL to an Existing Project
 
 OSEL can evaluate code that already exists in your project. You do not need to move your application code into OSEL or create a separate project.
+
+Already have a score per question, in a CSV or JSONL file? You don't need this setup: see [Compare two files of scores](compare-scores.md).
 
 This guide shows how to organize evaluation files, connect OSEL to your existing Python code, generate a baseline, and use that baseline in CI.
 

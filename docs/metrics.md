@@ -1,3 +1,8 @@
+---
+title: "Built-in and custom metrics"
+description: "The metrics osel includes (exact match, regex, contains, token F1, absolute error) and how to write your own in a few lines of Python."
+---
+
 # Metrics
 
 ## Built-in metrics

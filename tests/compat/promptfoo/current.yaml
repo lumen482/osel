@@ -1,0 +1,9 @@
+# promptfoo config for the upstream compatibility check (current run). The echo provider returns the
+# rendered prompt as the output, so no model, API key or network call is involved.
+description: osel upstream compat (current)
+prompts:
+  - label: answer
+    raw: "{{b}}"
+providers:
+  - echo
+tests: file://tests.yaml

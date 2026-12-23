@@ -1,3 +1,8 @@
+---
+title: "Python API"
+description: "Use osel from Python: evaluate in memory, import results, compare two runs and find regressions."
+---
+
 # Python API
 
 Everything the CLI does is available from Python:
@@ -44,6 +49,11 @@ The callable is recorded as `module:qualname` for provenance only. osel does not
 | `load_dataset(path, encoding="utf-8") -> Dataset` | Load and validate; raises `InvalidInputError` with row-level `details` |
 | `osel.dataset.validate_dataset(path)` | `(dataset or None, [RowError])` without raising for row problems |
 | `load_config(path) -> EvalConfig` | Parse and validate a config |
+| `import_lm_eval(path, *, metrics=None, filter=None, name=None, lower_is_better=())` | lm-evaluation-harness `--log_samples` file → `RunRecord` (does not save); see [the guide](howto-lm-eval.md) |
+| `import_lighteval(path, *, metrics=None, name=None, lower_is_better=())` | Hugging Face lighteval details file (Parquet with `osel[lighteval]`, or a JSON Lines export) → `RunRecord` (does not save); see [the guide](howto-lighteval.md) |
+| `import_promptfoo(path, *, prompt=None, provider=None, column=None, name=None)` | One column of a promptfoo `eval -o results.json` file → `RunRecord` with `pass`, `score` and named metrics (does not save); see [the guide](howto-promptfoo.md) |
+| `import_deepeval(source, *, name=None, lower_is_better=(), higher_is_better=())` | A DeepEval test-run JSON file, its parsed JSON, or the `EvaluationResult` returned by `deepeval.evaluate(...)` → `RunRecord` with `pass` and, per metric, its score and `<metric> [pass]` (does not save; does not import deepeval); see [the guide](howto-deepeval.md) |
+| `import_scores(path, *, id_columns="id", score_columns="score", lower_is_better=(), rows=None, where=None, name=None)` | CSV, TSV, JSON Lines or JSON file (or `.gz`) with one row per question → `RunRecord` with one metric per score column (does not save); `where` is a mapping such as `{"mode": "fast"}`; `config` records the columns, filter, row counts and unscored counts; see [the guide](compare-scores.md) |
 | `evaluate(examples, *, metrics, predict=None, predictions=None, name='run', seed=0, confidence=0.95, bootstrap_samples=1000)` | In-memory evaluation → `RunRecord` (does not save) |
 | `dataset_from_records(rows) -> Dataset` | Validate in-memory example dicts |
 | `run_evaluation(config) -> RunRecord` | Execute (does not save) |

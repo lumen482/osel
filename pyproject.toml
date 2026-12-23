@@ -32,8 +32,10 @@ classifiers = [
 dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML", "build>=1.2", "jsonschema>=4.18"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML", "build>=1.2", "jsonschema>=4.18", "pyarrow>=10"]
 docs = ["mkdocs-material>=9.5"]
+# Reads lighteval Parquet details files (`osel import lighteval`).
+lighteval = ["pyarrow>=10"]
 
 [project.scripts]
 osel = "osel.cli:main"
@@ -56,7 +58,10 @@ osel = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not compat'"
+markers = [
+  "compat: upstream compatibility tests; need files from tests/compat/generate.py (see docs/compatibility.md)",
+]
 
 [tool.ruff]
 line-length = 110
@@ -71,6 +76,9 @@ ignore = ["S101"]  # assert is fine in tests
 "tests/*" = ["S"]
 # Maintainer scripts: run fixed commands (no user input reaches subprocess); long report strings.
 "scripts/*" = ["S603", "E501"]
+# Workshop notebooks: seeded simulations (not crypto), `python -m osel` via subprocess with fixed
+# arguments, imports placed in the cell where they are first taught, and long Markdown lines.
+"workshop/*" = ["S311", "S603", "E402", "E501"]
 
 [tool.mypy]
 python_version = "3.10"

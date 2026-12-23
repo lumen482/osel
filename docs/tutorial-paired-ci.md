@@ -1,3 +1,8 @@
+---
+title: "Did your model improve? Overlapping vs paired confidence intervals"
+description: "Two models score 70% and 75% and their confidence intervals overlap. Why that does not settle it, and how a paired interval does."
+---
+
 # Did your model actually improve? Paired confidence intervals in 5 minutes
 
 Model v2 scores **75%**, model v1 scores **70%**, both on the same 200 test examples. Is v2 better, or is that 5-point gap noise?
@@ -70,11 +75,13 @@ CHECK FAILED: 1 regression(s)
 - **Different test sets.** Pairing needs the *same* example IDs. osel refuses to compare runs whose dataset changed.
 - **Few examples.** Below about 30 paired examples, bootstrap intervals are unreliable, and osel warns you. With a single example, or a handful that all changed the same way, osel reports the interval as *not informative* instead of pretending.
 - **Many metrics.** Check five metrics at 95% and one will look "significant" by luck far more often than 5% of the time. osel warns about this. Pick one primary metric in advance.
-- **Nondeterministic models.** If your model gives different answers each run (an LLM at temperature > 0, for example), one run is one sample. Repeated-run support isn't built yet; see [known limitations](known-limitations.md).
+- **Nondeterministic models.** If your model gives different answers each run (an LLM at temperature > 0, for example), one run is one sample. Run each side several times and use [`osel compare-repeated`](statistics.md#repeated-runs-osel-compare-repeated).
 
 Details and assumptions: [Comparing runs & statistics](statistics.md).
 
 ## Try it on your own models
+
+Already have a score per question? Use [`osel import scores`](compare-scores.md). To let osel do the scoring:
 
 Export each model's predictions as `{"id": ..., "output": ...}` lines for the same test set, then run steps 1–2. The [scikit-learn guide](howto-sklearn.md) shows the export for a classifier.
 

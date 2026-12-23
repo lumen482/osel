@@ -1,0 +1,43 @@
+# Shared by baseline.yaml and current.yaml. See docs/compatibility.md.
+# Prompt {{a}} (baseline) is right for tests 0-7; prompt {{b}} (current) is right for 0-4, 8, 9.
+# So current loses 3 tests (5, 6, 7) and gains 2 (8, 9): pass 8/10 -> 7/10.
+- vars: {country: France, a: Paris, b: Paris}
+  assert:
+    - {type: icontains, value: Paris, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Japan, a: Tokyo, b: Tokyo}
+  assert:
+    - {type: icontains, value: Tokyo, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Italy, a: Rome, b: Rome}
+  assert:
+    - {type: icontains, value: Rome, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Spain, a: Madrid, b: Madrid}
+  assert:
+    - {type: icontains, value: Madrid, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Egypt, a: Cairo, b: Cairo}
+  assert:
+    - {type: icontains, value: Cairo, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Peru, a: Lima, b: unsure}
+  assert:
+    - {type: icontains, value: Lima, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Kenya, a: Nairobi, b: unsure}
+  assert:
+    - {type: icontains, value: Nairobi, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Chile, a: Santiago, b: unsure}
+  assert:
+    - {type: icontains, value: Santiago, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Norway, a: unsure, b: Oslo}
+  assert:
+    - {type: icontains, value: Oslo, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}
+- vars: {country: Cuba, a: unsure, b: Havana}
+  assert:
+    - {type: icontains, value: Havana, metric: accuracy}
+    - {type: javascript, value: 'output.length < 40', metric: brevity}

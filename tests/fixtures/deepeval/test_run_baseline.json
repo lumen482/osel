@@ -1,0 +1,912 @@
+{
+ "testCases": [
+  {
+   "name": "test_case_0",
+   "input": "What is the capital of France?",
+   "actualOutput": "The capital of France is Paris.",
+   "expectedOutput": "Paris is the capital of France.",
+   "retrievalContext": [
+    "Paris is the capital and largest city of France."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.95,
+     "reason": "The score is 0.95.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.9,
+     "reason": "The score is 0.90.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.25,
+   "evaluationCost": 0.00084,
+   "order": 0,
+   "flaky": false
+  },
+  {
+   "name": "test_case_1",
+   "input": "What is the capital of Japan?",
+   "actualOutput": "The capital of Japan is Tokyo.",
+   "expectedOutput": "Tokyo is the capital of Japan.",
+   "retrievalContext": [
+    "Tokyo is the capital and largest city of Japan."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.94,
+     "reason": "The score is 0.94.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.88,
+     "reason": "The score is 0.88.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.26,
+   "evaluationCost": 0.00084,
+   "order": 1,
+   "flaky": false
+  },
+  {
+   "name": "test_case_2",
+   "input": "What is the capital of Brazil?",
+   "actualOutput": "The capital of Brazil is Brasilia.",
+   "expectedOutput": "Brasilia is the capital of Brazil.",
+   "retrievalContext": [
+    "Brasilia is the capital and largest city of Brazil."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.93,
+     "reason": "The score is 0.93.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.86,
+     "reason": "The score is 0.86.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.27,
+   "evaluationCost": 0.00084,
+   "order": 2,
+   "flaky": false
+  },
+  {
+   "name": "test_case_3",
+   "input": "What is the capital of Kenya?",
+   "actualOutput": "The capital of Kenya is Nairobi.",
+   "expectedOutput": "Nairobi is the capital of Kenya.",
+   "retrievalContext": [
+    "Nairobi is the capital and largest city of Kenya."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.92,
+     "reason": "The score is 0.92.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.84,
+     "reason": "The score is 0.84.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.28,
+   "evaluationCost": 0.00084,
+   "order": 3,
+   "flaky": false
+  },
+  {
+   "name": "test_case_4",
+   "input": "What is the capital of Canada?",
+   "actualOutput": "The capital of Canada is Ottawa.",
+   "expectedOutput": "Ottawa is the capital of Canada.",
+   "retrievalContext": [
+    "Ottawa is the capital and largest city of Canada."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.91,
+     "reason": "The score is 0.91.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.9,
+     "reason": "The score is 0.90.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.29,
+   "evaluationCost": 0.00084,
+   "order": 4,
+   "flaky": false
+  },
+  {
+   "name": "test_case_5",
+   "input": "What is the capital of Egypt?",
+   "actualOutput": "The capital of Egypt is Cairo.",
+   "expectedOutput": "Cairo is the capital of Egypt.",
+   "retrievalContext": [
+    "Cairo is the capital and largest city of Egypt."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.95,
+     "reason": "The score is 0.95.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.88,
+     "reason": "The score is 0.88.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.3,
+   "evaluationCost": 0.00084,
+   "order": 5,
+   "flaky": false
+  },
+  {
+   "name": "test_case_6",
+   "input": "What is the capital of Norway?",
+   "actualOutput": "The capital of Norway is Oslo.",
+   "expectedOutput": "Oslo is the capital of Norway.",
+   "retrievalContext": [
+    "Oslo is the capital and largest city of Norway."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.94,
+     "reason": "The score is 0.94.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.86,
+     "reason": "The score is 0.86.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.31,
+   "evaluationCost": 0.00084,
+   "order": 6,
+   "flaky": false
+  },
+  {
+   "name": "test_case_7",
+   "input": "What is the capital of Chile?",
+   "actualOutput": "The capital of Chile is Santiago.",
+   "expectedOutput": "Santiago is the capital of Chile.",
+   "retrievalContext": [
+    "Santiago is the capital and largest city of Chile."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.93,
+     "reason": "The score is 0.93.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.84,
+     "reason": "The score is 0.84.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.32,
+   "evaluationCost": 0.00084,
+   "order": 7,
+   "flaky": false
+  },
+  {
+   "name": "test_case_8",
+   "input": "What is the capital of India?",
+   "actualOutput": "The capital of India is New Delhi.",
+   "expectedOutput": "New Delhi is the capital of India.",
+   "retrievalContext": [
+    "New Delhi is the capital and largest city of India."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.92,
+     "reason": "The score is 0.92.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.9,
+     "reason": "The score is 0.90.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.33,
+   "evaluationCost": 0.00084,
+   "order": 8,
+   "flaky": false
+  },
+  {
+   "name": "test_case_9",
+   "input": "What is the capital of Spain?",
+   "actualOutput": "The capital of Spain is Madrid.",
+   "expectedOutput": "Madrid is the capital of Spain.",
+   "retrievalContext": [
+    "Madrid is the capital and largest city of Spain."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.91,
+     "reason": "The score is 0.91.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.88,
+     "reason": "The score is 0.88.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.34,
+   "evaluationCost": 0.00084,
+   "order": 9,
+   "flaky": false
+  },
+  {
+   "name": "test_case_10",
+   "input": "What is the capital of Peru?",
+   "actualOutput": "The capital of Peru is Lima.",
+   "expectedOutput": "Lima is the capital of Peru.",
+   "retrievalContext": [
+    "Lima is the capital and largest city of Peru."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.95,
+     "reason": "The score is 0.95.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.86,
+     "reason": "The score is 0.86.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.35,
+   "evaluationCost": 0.00084,
+   "order": 10,
+   "flaky": false
+  },
+  {
+   "name": "test_case_11",
+   "input": "What is the capital of Ghana?",
+   "actualOutput": "The capital of Ghana is Accra.",
+   "expectedOutput": "Accra is the capital of Ghana.",
+   "retrievalContext": [
+    "Accra is the capital and largest city of Ghana."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.94,
+     "reason": "The score is 0.94.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.84,
+     "reason": "The score is 0.84.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.36,
+   "evaluationCost": 0.00084,
+   "order": 11,
+   "flaky": false
+  },
+  {
+   "name": "test_case_12",
+   "input": "What is the capital of Italy?",
+   "actualOutput": "The capital of Italy is Rome.",
+   "expectedOutput": "Rome is the capital of Italy.",
+   "retrievalContext": [
+    "Rome is the capital and largest city of Italy."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.93,
+     "reason": "The score is 0.93.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.9,
+     "reason": "The score is 0.90.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.37,
+   "evaluationCost": 0.00084,
+   "order": 12,
+   "flaky": false
+  },
+  {
+   "name": "test_case_13",
+   "input": "What is the capital of Nepal?",
+   "actualOutput": "The capital of Nepal is Kathmandu.",
+   "expectedOutput": "Kathmandu is the capital of Nepal.",
+   "retrievalContext": [
+    "Kathmandu is the capital and largest city of Nepal."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.92,
+     "reason": "The score is 0.92.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.88,
+     "reason": "The score is 0.88.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.38,
+   "evaluationCost": 0.00084,
+   "order": 13,
+   "flaky": false
+  },
+  {
+   "name": "test_case_14",
+   "input": "What is the capital of Mexico?",
+   "actualOutput": "The capital of Mexico is Mexico City.",
+   "expectedOutput": "Mexico City is the capital of Mexico.",
+   "retrievalContext": [
+    "Mexico City is the capital and largest city of Mexico."
+   ],
+   "success": true,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.91,
+     "reason": "The score is 0.91.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": true,
+     "score": 0.86,
+     "reason": "The score is 0.86.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.3900000000000001,
+   "evaluationCost": 0.00084,
+   "order": 14,
+   "flaky": false
+  },
+  {
+   "name": "test_case_15",
+   "input": "What is the capital of Iran?",
+   "actualOutput": "I believe the capital of Iran is not Tehran.",
+   "expectedOutput": "Tehran is the capital of Iran.",
+   "retrievalContext": [
+    "Tehran is the capital and largest city of Iran."
+   ],
+   "success": false,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.75,
+     "reason": "The score is 0.75.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": false,
+     "score": 0.1,
+     "reason": "The score is 0.10.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.4,
+   "evaluationCost": 0.00084,
+   "order": 15,
+   "flaky": false
+  },
+  {
+   "name": "test_case_16",
+   "input": "What is the capital of Cuba?",
+   "actualOutput": "I believe the capital of Cuba is not Havana.",
+   "expectedOutput": "Havana is the capital of Cuba.",
+   "retrievalContext": [
+    "Havana is the capital and largest city of Cuba."
+   ],
+   "success": false,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.72,
+     "reason": "The score is 0.72.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": false,
+     "score": 0.15,
+     "reason": "The score is 0.15.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.41,
+   "evaluationCost": 0.00084,
+   "order": 16,
+   "flaky": false
+  },
+  {
+   "name": "test_case_17",
+   "input": "What is the capital of Laos?",
+   "actualOutput": "I believe the capital of Laos is not Vientiane.",
+   "expectedOutput": "Vientiane is the capital of Laos.",
+   "retrievalContext": [
+    "Vientiane is the capital and largest city of Laos."
+   ],
+   "success": false,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.73,
+     "reason": "The score is 0.73.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": false,
+     "score": 0.2,
+     "reason": "The score is 0.20.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.42,
+   "evaluationCost": 0.00084,
+   "order": 17,
+   "flaky": false
+  },
+  {
+   "name": "test_case_18",
+   "input": "What is the capital of Chad?",
+   "actualOutput": "I believe the capital of Chad is not N'Djamena.",
+   "expectedOutput": "N'Djamena is the capital of Chad.",
+   "retrievalContext": [
+    "N'Djamena is the capital and largest city of Chad."
+   ],
+   "success": false,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.74,
+     "reason": "The score is 0.74.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": false,
+     "score": 0.1,
+     "reason": "The score is 0.10.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.43,
+   "evaluationCost": 0.00084,
+   "order": 18,
+   "flaky": false
+  },
+  {
+   "name": "test_case_19",
+   "input": "What is the capital of Fiji?",
+   "actualOutput": "I believe the capital of Fiji is not Suva.",
+   "expectedOutput": "Suva is the capital of Fiji.",
+   "retrievalContext": [
+    "Suva is the capital and largest city of Fiji."
+   ],
+   "success": false,
+   "metricsData": [
+    {
+     "name": "Answer Relevancy",
+     "threshold": 0.7,
+     "success": true,
+     "score": 0.75,
+     "reason": "The score is 0.75.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    },
+    {
+     "name": "Correctness [GEval]",
+     "threshold": 0.5,
+     "success": false,
+     "score": 0.15,
+     "reason": "The score is 0.15.",
+     "strictMode": false,
+     "flaky": false,
+     "evaluationModel": "gpt-4.1",
+     "evaluationCost": 0.00042,
+     "inputTokenCount": 512,
+     "outputTokenCount": 64
+    }
+   ],
+   "runDuration": 1.44,
+   "evaluationCost": 0.00084,
+   "order": 19,
+   "flaky": false
+  }
+ ],
+ "conversationalTestCases": [],
+ "metricsScores": [
+  {
+   "metric": "Answer Relevancy",
+   "scores": [
+    0.95,
+    0.94,
+    0.93,
+    0.92,
+    0.91,
+    0.95,
+    0.94,
+    0.93,
+    0.92,
+    0.91,
+    0.95,
+    0.94,
+    0.93,
+    0.92,
+    0.91,
+    0.75,
+    0.72,
+    0.73,
+    0.74,
+    0.75
+   ],
+   "passes": 20,
+   "fails": 0,
+   "errors": 0
+  },
+  {
+   "metric": "Correctness [GEval]",
+   "scores": [
+    0.9,
+    0.88,
+    0.86,
+    0.84,
+    0.9,
+    0.88,
+    0.86,
+    0.84,
+    0.9,
+    0.88,
+    0.86,
+    0.84,
+    0.9,
+    0.88,
+    0.86,
+    0.1,
+    0.15,
+    0.2,
+    0.1,
+    0.15
+   ],
+   "passes": 15,
+   "fails": 5,
+   "errors": 0
+  }
+ ],
+ "hyperparameters": {
+  "model": "gpt-4.1-mini",
+  "prompt": "v1"
+ },
+ "testPassed": 15,
+ "testFailed": 5,
+ "runDuration": 31.4,
+ "evaluationCost": 0.0168,
+ "official": false
+}

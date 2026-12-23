@@ -1,0 +1,5 @@
+name: pilot-prompt-v2
+description: SYNTHETIC data written by make_data.py. No model was called.
+dataset: questions.jsonl
+predictions: answers_v2.jsonl
+metrics: [exact_match]

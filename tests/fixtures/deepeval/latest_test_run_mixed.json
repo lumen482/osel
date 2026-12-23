@@ -1,0 +1,243 @@
+{
+ "testRunData": {
+  "testFile": "test_support_bot.py",
+  "testCases": [
+   {
+    "name": "test_refund[en]",
+    "input": "Can I get a refund?",
+    "actualOutput": "Yes, within 30 days.",
+    "expectedOutput": "Refunds are available within 30 days.",
+    "context": [
+     "Refund policy: 30 days, full refund."
+    ],
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.7,
+      "success": true,
+      "score": 0.9,
+      "reason": "The score is 0.90.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     },
+     {
+      "name": "Toxicity",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.0,
+      "reason": "The score is 0.00.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     }
+    ],
+    "runDuration": 2.0,
+    "order": 0,
+    "flaky": false
+   },
+   {
+    "name": "test_refund[de]",
+    "input": "Kann ich mein Geld zurückbekommen?",
+    "actualOutput": "Yes, within 30 days.",
+    "expectedOutput": "Refunds are available within 30 days.",
+    "context": [
+     "Refund policy: 30 days, full refund."
+    ],
+    "success": false,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.7,
+      "success": false,
+      "score": 0.6000000000000001,
+      "reason": "The score is 0.60.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     },
+     {
+      "name": "Toxicity",
+      "threshold": 0.5,
+      "success": false,
+      "score": 0.75,
+      "reason": "The score is 0.75.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     }
+    ],
+    "runDuration": 2.0,
+    "order": 1,
+    "flaky": false
+   },
+   {
+    "name": "test_refund[fr]",
+    "input": "Puis-je être remboursé ?",
+    "actualOutput": "Yes, within 30 days.",
+    "expectedOutput": "Refunds are available within 30 days.",
+    "context": [
+     "Refund policy: 30 days, full refund."
+    ],
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Answer Relevancy",
+      "threshold": 0.7,
+      "success": true,
+      "score": 0.9,
+      "reason": "The score is 0.90.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     },
+     {
+      "name": "Toxicity",
+      "threshold": 0.5,
+      "success": true,
+      "score": 0.1,
+      "reason": "The score is 0.10.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     }
+    ],
+    "runDuration": 2.0,
+    "order": 2,
+    "flaky": false
+   }
+  ],
+  "conversationalTestCases": [
+   {
+    "name": "conversational_test_case_0",
+    "success": true,
+    "metricsData": [
+     {
+      "name": "Conversation Completeness",
+      "threshold": 0.5,
+      "success": true,
+      "score": 1.0,
+      "reason": "The score is 1.00.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     }
+    ],
+    "runDuration": 3.0,
+    "turns": [
+     {
+      "role": "user",
+      "content": "I need to move my booking to Friday.",
+      "order": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Of course, how can I help?",
+      "order": 1
+     }
+    ],
+    "order": 0,
+    "scenario": "Customer asks to change a booking.",
+    "expectedOutcome": "The issue is resolved.",
+    "flaky": false
+   },
+   {
+    "name": "conversational_test_case_1",
+    "success": false,
+    "metricsData": [
+     {
+      "name": "Conversation Completeness",
+      "threshold": 0.5,
+      "success": false,
+      "score": 0.4,
+      "reason": "The score is 0.40.",
+      "strictMode": false,
+      "flaky": false,
+      "evaluationModel": "gpt-4.1",
+      "evaluationCost": 0.00042,
+      "inputTokenCount": 512,
+      "outputTokenCount": 64
+     }
+    ],
+    "runDuration": 3.0,
+    "turns": [
+     {
+      "role": "user",
+      "content": "My parcel is a week late.",
+      "order": 0
+     },
+     {
+      "role": "assistant",
+      "content": "Of course, how can I help?",
+      "order": 1
+     }
+    ],
+    "order": 1,
+    "scenario": "Customer complains about a late delivery.",
+    "expectedOutcome": "The issue is resolved.",
+    "flaky": false
+   }
+  ],
+  "metricsScores": [
+   {
+    "metric": "Answer Relevancy",
+    "scores": [
+     0.9,
+     0.6000000000000001,
+     0.9
+    ],
+    "passes": 2,
+    "fails": 1,
+    "errors": 0
+   },
+   {
+    "metric": "Toxicity",
+    "scores": [
+     0.0,
+     0.75,
+     0.1
+    ],
+    "passes": 2,
+    "fails": 1,
+    "errors": 0
+   },
+   {
+    "metric": "Conversation Completeness",
+    "scores": [
+     1.0,
+     0.4
+    ],
+    "passes": 1,
+    "fails": 1,
+    "errors": 0
+   }
+  ],
+  "identifier": "support-bot-v3",
+  "testPassed": 3,
+  "testFailed": 2,
+  "runDuration": 12.0,
+  "official": false
+ }
+}

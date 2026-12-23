@@ -1,3 +1,8 @@
+---
+title: "Is the new scikit-learn classifier better? Compare two models"
+description: "Export predictions from a scikit-learn classifier, score them with osel and compare two models on the same held-out examples."
+---
+
 # Evaluate a scikit-learn classifier
 
 Use OSEL's `exact_match` metric to calculate accuracy from predicted class

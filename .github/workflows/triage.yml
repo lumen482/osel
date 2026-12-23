@@ -1,0 +1,23 @@
+# Adds `needs-triage` to new issues so maintainers (and the OSEL ops cycle) can find unanswered ones.
+# Runs on the `issues` event only: no checkout, no untrusted code, no secrets. Issue text is never
+# interpolated into a shell command.
+name: Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Label new issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUMBER" --add-label needs-triage

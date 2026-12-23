@@ -1,0 +1,120 @@
+{"id": "case-001", "question": "How long can I return the desk lamp?", "expected": "30 days", "synthetic": true}
+{"id": "case-002", "question": "How long is the warranty on the desk lamp?", "expected": "6 months", "synthetic": true}
+{"id": "case-003", "question": "What does shipping the desk lamp cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-004", "question": "How fast does the desk lamp arrive?", "expected": "4 business days", "synthetic": true}
+{"id": "case-005", "question": "How many desk lamp units can I order at once?", "expected": "10 units", "synthetic": true}
+{"id": "case-006", "question": "How long can I return the kettle?", "expected": "45 days", "synthetic": true}
+{"id": "case-007", "question": "How long is the warranty on the kettle?", "expected": "12 months", "synthetic": true}
+{"id": "case-008", "question": "What does shipping the kettle cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-009", "question": "How fast does the kettle arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-010", "question": "How many kettle units can I order at once?", "expected": "25 units", "synthetic": true}
+{"id": "case-011", "question": "How long can I return the backpack?", "expected": "60 days", "synthetic": true}
+{"id": "case-012", "question": "How long is the warranty on the backpack?", "expected": "24 months", "synthetic": true}
+{"id": "case-013", "question": "What does shipping the backpack cost?", "expected": "3 dollars", "synthetic": true}
+{"id": "case-014", "question": "How fast does the backpack arrive?", "expected": "4 business days", "synthetic": true}
+{"id": "case-015", "question": "How many backpack units can I order at once?", "expected": "25 units", "synthetic": true}
+{"id": "case-016", "question": "How long can I return the office chair?", "expected": "30 days", "synthetic": true}
+{"id": "case-017", "question": "How long is the warranty on the office chair?", "expected": "12 months", "synthetic": true}
+{"id": "case-018", "question": "What does shipping the office chair cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-019", "question": "How fast does the office chair arrive?", "expected": "6 business days", "synthetic": true}
+{"id": "case-020", "question": "How many office chair units can I order at once?", "expected": "10 units", "synthetic": true}
+{"id": "case-021", "question": "How long can I return the headphones?", "expected": "30 days", "synthetic": true}
+{"id": "case-022", "question": "How long is the warranty on the headphones?", "expected": "12 months", "synthetic": true}
+{"id": "case-023", "question": "What does shipping the headphones cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-024", "question": "How fast does the headphones arrive?", "expected": "4 business days", "synthetic": true}
+{"id": "case-025", "question": "How many headphones units can I order at once?", "expected": "25 units", "synthetic": true}
+{"id": "case-026", "question": "How long can I return the toaster?", "expected": "14 days", "synthetic": true}
+{"id": "case-027", "question": "How long is the warranty on the toaster?", "expected": "24 months", "synthetic": true}
+{"id": "case-028", "question": "What does shipping the toaster cost?", "expected": "3 dollars", "synthetic": true}
+{"id": "case-029", "question": "How fast does the toaster arrive?", "expected": "9 business days", "synthetic": true}
+{"id": "case-030", "question": "How many toaster units can I order at once?", "expected": "1 units", "synthetic": true}
+{"id": "case-031", "question": "How long can I return the rain jacket?", "expected": "45 days", "synthetic": true}
+{"id": "case-032", "question": "How long is the warranty on the rain jacket?", "expected": "6 months", "synthetic": true}
+{"id": "case-033", "question": "What does shipping the rain jacket cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-034", "question": "How fast does the rain jacket arrive?", "expected": "9 business days", "synthetic": true}
+{"id": "case-035", "question": "How many rain jacket units can I order at once?", "expected": "1 units", "synthetic": true}
+{"id": "case-036", "question": "How long can I return the blender?", "expected": "45 days", "synthetic": true}
+{"id": "case-037", "question": "How long is the warranty on the blender?", "expected": "12 months", "synthetic": true}
+{"id": "case-038", "question": "What does shipping the blender cost?", "expected": "5 dollars", "synthetic": true}
+{"id": "case-039", "question": "How fast does the blender arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-040", "question": "How many blender units can I order at once?", "expected": "10 units", "synthetic": true}
+{"id": "case-041", "question": "How long can I return the phone case?", "expected": "14 days", "synthetic": true}
+{"id": "case-042", "question": "How long is the warranty on the phone case?", "expected": "36 months", "synthetic": true}
+{"id": "case-043", "question": "What does shipping the phone case cost?", "expected": "3 dollars", "synthetic": true}
+{"id": "case-044", "question": "How fast does the phone case arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-045", "question": "How many phone case units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-046", "question": "How long can I return the yoga mat?", "expected": "45 days", "synthetic": true}
+{"id": "case-047", "question": "How long is the warranty on the yoga mat?", "expected": "36 months", "synthetic": true}
+{"id": "case-048", "question": "What does shipping the yoga mat cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-049", "question": "How fast does the yoga mat arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-050", "question": "How many yoga mat units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-051", "question": "How long can I return the suitcase?", "expected": "60 days", "synthetic": true}
+{"id": "case-052", "question": "How long is the warranty on the suitcase?", "expected": "24 months", "synthetic": true}
+{"id": "case-053", "question": "What does shipping the suitcase cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-054", "question": "How fast does the suitcase arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-055", "question": "How many suitcase units can I order at once?", "expected": "25 units", "synthetic": true}
+{"id": "case-056", "question": "How long can I return the alarm clock?", "expected": "60 days", "synthetic": true}
+{"id": "case-057", "question": "How long is the warranty on the alarm clock?", "expected": "6 months", "synthetic": true}
+{"id": "case-058", "question": "What does shipping the alarm clock cost?", "expected": "3 dollars", "synthetic": true}
+{"id": "case-059", "question": "How fast does the alarm clock arrive?", "expected": "9 business days", "synthetic": true}
+{"id": "case-060", "question": "How many alarm clock units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-061", "question": "How long can I return the water bottle?", "expected": "45 days", "synthetic": true}
+{"id": "case-062", "question": "How long is the warranty on the water bottle?", "expected": "24 months", "synthetic": true}
+{"id": "case-063", "question": "What does shipping the water bottle cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-064", "question": "How fast does the water bottle arrive?", "expected": "9 business days", "synthetic": true}
+{"id": "case-065", "question": "How many water bottle units can I order at once?", "expected": "10 units", "synthetic": true}
+{"id": "case-066", "question": "How long can I return the keyboard?", "expected": "30 days", "synthetic": true}
+{"id": "case-067", "question": "How long is the warranty on the keyboard?", "expected": "6 months", "synthetic": true}
+{"id": "case-068", "question": "What does shipping the keyboard cost?", "expected": "5 dollars", "synthetic": true}
+{"id": "case-069", "question": "How fast does the keyboard arrive?", "expected": "9 business days", "synthetic": true}
+{"id": "case-070", "question": "How many keyboard units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-071", "question": "How long can I return the cat tree?", "expected": "45 days", "synthetic": true}
+{"id": "case-072", "question": "How long is the warranty on the cat tree?", "expected": "36 months", "synthetic": true}
+{"id": "case-073", "question": "What does shipping the cat tree cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-074", "question": "How fast does the cat tree arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-075", "question": "How many cat tree units can I order at once?", "expected": "25 units", "synthetic": true}
+{"id": "case-076", "question": "How long can I return the tent?", "expected": "14 days", "synthetic": true}
+{"id": "case-077", "question": "How long is the warranty on the tent?", "expected": "24 months", "synthetic": true}
+{"id": "case-078", "question": "What does shipping the tent cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-079", "question": "How fast does the tent arrive?", "expected": "6 business days", "synthetic": true}
+{"id": "case-080", "question": "How many tent units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-081", "question": "How long can I return the heater?", "expected": "60 days", "synthetic": true}
+{"id": "case-082", "question": "How long is the warranty on the heater?", "expected": "12 months", "synthetic": true}
+{"id": "case-083", "question": "What does shipping the heater cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-084", "question": "How fast does the heater arrive?", "expected": "4 business days", "synthetic": true}
+{"id": "case-085", "question": "How many heater units can I order at once?", "expected": "1 units", "synthetic": true}
+{"id": "case-086", "question": "How long can I return the bike helmet?", "expected": "60 days", "synthetic": true}
+{"id": "case-087", "question": "How long is the warranty on the bike helmet?", "expected": "36 months", "synthetic": true}
+{"id": "case-088", "question": "What does shipping the bike helmet cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-089", "question": "How fast does the bike helmet arrive?", "expected": "9 business days", "synthetic": true}
+{"id": "case-090", "question": "How many bike helmet units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-091", "question": "How long can I return the monitor?", "expected": "45 days", "synthetic": true}
+{"id": "case-092", "question": "How long is the warranty on the monitor?", "expected": "36 months", "synthetic": true}
+{"id": "case-093", "question": "What does shipping the monitor cost?", "expected": "3 dollars", "synthetic": true}
+{"id": "case-094", "question": "How fast does the monitor arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-095", "question": "How many monitor units can I order at once?", "expected": "25 units", "synthetic": true}
+{"id": "case-096", "question": "How long can I return the frying pan?", "expected": "60 days", "synthetic": true}
+{"id": "case-097", "question": "How long is the warranty on the frying pan?", "expected": "6 months", "synthetic": true}
+{"id": "case-098", "question": "What does shipping the frying pan cost?", "expected": "3 dollars", "synthetic": true}
+{"id": "case-099", "question": "How fast does the frying pan arrive?", "expected": "4 business days", "synthetic": true}
+{"id": "case-100", "question": "How many frying pan units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-101", "question": "How long can I return the sofa cover?", "expected": "30 days", "synthetic": true}
+{"id": "case-102", "question": "How long is the warranty on the sofa cover?", "expected": "12 months", "synthetic": true}
+{"id": "case-103", "question": "What does shipping the sofa cover cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-104", "question": "How fast does the sofa cover arrive?", "expected": "4 business days", "synthetic": true}
+{"id": "case-105", "question": "How many sofa cover units can I order at once?", "expected": "4 units", "synthetic": true}
+{"id": "case-106", "question": "How long can I return the router?", "expected": "30 days", "synthetic": true}
+{"id": "case-107", "question": "How long is the warranty on the router?", "expected": "12 months", "synthetic": true}
+{"id": "case-108", "question": "What does shipping the router cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-109", "question": "How fast does the router arrive?", "expected": "6 business days", "synthetic": true}
+{"id": "case-110", "question": "How many router units can I order at once?", "expected": "10 units", "synthetic": true}
+{"id": "case-111", "question": "How long can I return the drill?", "expected": "45 days", "synthetic": true}
+{"id": "case-112", "question": "How long is the warranty on the drill?", "expected": "24 months", "synthetic": true}
+{"id": "case-113", "question": "What does shipping the drill cost?", "expected": "8 dollars", "synthetic": true}
+{"id": "case-114", "question": "How fast does the drill arrive?", "expected": "4 business days", "synthetic": true}
+{"id": "case-115", "question": "How many drill units can I order at once?", "expected": "1 units", "synthetic": true}
+{"id": "case-116", "question": "How long can I return the picture frame?", "expected": "30 days", "synthetic": true}
+{"id": "case-117", "question": "How long is the warranty on the picture frame?", "expected": "6 months", "synthetic": true}
+{"id": "case-118", "question": "What does shipping the picture frame cost?", "expected": "12 dollars", "synthetic": true}
+{"id": "case-119", "question": "How fast does the picture frame arrive?", "expected": "2 business days", "synthetic": true}
+{"id": "case-120", "question": "How many picture frame units can I order at once?", "expected": "10 units", "synthetic": true}

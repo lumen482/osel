@@ -1,0 +1,10 @@
+{"country": "France", "answer": "Paris", "baseline": "Paris", "current": "Paris"}
+{"country": "Japan", "answer": "Tokyo", "baseline": "Tokyo", "current": "Tokyo"}
+{"country": "Italy", "answer": "Rome", "baseline": "Rome", "current": "Rome"}
+{"country": "Spain", "answer": "Madrid", "baseline": "Madrid", "current": "Madrid"}
+{"country": "Egypt", "answer": "Cairo", "baseline": "Cairo", "current": "Cairo"}
+{"country": "Peru", "answer": "Lima", "baseline": "Lima", "current": "unsure"}
+{"country": "Kenya", "answer": "Nairobi", "baseline": "Nairobi", "current": "unsure"}
+{"country": "Chile", "answer": "Santiago", "baseline": "Santiago", "current": "unsure"}
+{"country": "Norway", "answer": "Oslo", "baseline": "unsure", "current": "Oslo"}
+{"country": "Cuba", "answer": "Havana", "baseline": "unsure", "current": "Havana"}

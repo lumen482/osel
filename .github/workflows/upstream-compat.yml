@@ -1,0 +1,70 @@
+# Nightly upstream compatibility check: installs the LATEST released promptfoo and lm-eval on the
+# ephemeral runner, produces tiny real output files offline (promptfoo's echo provider; lm-eval with a
+# scripted model on a local task; no API keys, no model downloads) and checks that `osel import`
+# still reads them. See docs/compatibility.md.
+#
+# Security: read-only token, no secrets, no pull_request / pull_request_target trigger, actions
+# pinned by full commit SHA, no event or user values interpolated into run steps (matrix values are
+# fixed in this file). Failures surface as a red scheduled run (GitHub notifies by email); the
+# workflow is not a required check and creates no issues, so it needs no write permission.
+name: Upstream compatibility
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read  # checkout only
+
+concurrency:
+  group: upstream-compat
+  cancel-in-progress: true
+
+jobs:
+  compat:
+    name: compat (${{ matrix.tool }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [promptfoo, lm-eval]
+    env:
+      OUT: ${{ github.workspace }}/compat-out
+      TOOL: ${{ matrix.tool }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: matrix.tool == 'promptfoo'
+        with:
+          node-version: "22"
+      - name: Install osel
+        run: pip install -e ".[dev]"
+      - name: Generate promptfoo files (latest promptfoo via npx)
+        if: matrix.tool == 'promptfoo'
+        run: python tests/compat/generate.py promptfoo --out "$OUT"
+      - name: Generate lm-eval files (latest lm-eval in an isolated venv)
+        if: matrix.tool == 'lm-eval'
+        run: |
+          python -m venv /tmp/upstream
+          /tmp/upstream/bin/pip install --upgrade lm-eval
+          python tests/compat/generate.py lm-eval --out "$OUT" --python /tmp/upstream/bin/python
+      - name: Check osel import against the generated files
+        env:
+          OSEL_COMPAT_DIR: ${{ github.workspace }}/compat-out
+          OSEL_COMPAT_TOOLS: ${{ matrix.tool }}
+        run: pytest -m compat tests/compat -k "$(echo "$TOOL" | tr - _)" -v
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: upstream-${{ matrix.tool }}
+          path: |
+            compat-out/
+            !compat-out/**/.promptfoo/
+          if-no-files-found: warn

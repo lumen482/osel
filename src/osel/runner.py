@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from osel import stats
+from osel import _jsonio, stats
 from osel.config import EvalConfig
 from osel.dataset import Dataset, canonical_json, load_dataset
 from osel.errors import InvalidInputError
@@ -50,13 +50,14 @@ def load_predictions(path: Path, encoding: str = "utf-8") -> dict[str, Any]:
     preds: dict[str, Any] = {}
     problems: list[str] = []
     text = path.read_text(encoding=encoding).removeprefix("﻿")
-    for lineno, line in enumerate(text.splitlines(), start=1):
+    for lineno, line in _jsonio.json_lines(text):
         if not line.strip():
             continue
         try:
-            obj = json.loads(line)
-        except json.JSONDecodeError as exc:
-            problems.append(f"row {lineno}: invalid JSON: {exc.msg}")
+            obj = _jsonio.loads(line)
+        except ValueError as exc:
+            msg = exc.msg if isinstance(exc, json.JSONDecodeError) else str(exc)
+            problems.append(f"row {lineno}: invalid JSON: {msg}")
             continue
         if not isinstance(obj, dict) or not isinstance(obj.get("id"), str) or "output" not in obj:
             problems.append(f"row {lineno}: expected an object with string 'id' and 'output'")
@@ -80,7 +81,7 @@ def _json_safe(value: Any) -> tuple[Any, bool]:
 
 
 def _make_run_id(created: datetime, payload: str) -> str:
-    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
+    digest = hashlib.sha256(_jsonio.utf8(payload, "run")).hexdigest()[:8]
     return f"{created.strftime('%Y%m%dT%H%M%SZ')}-{digest}"
 
 

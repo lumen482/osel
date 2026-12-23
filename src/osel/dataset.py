@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from osel import _jsonio
 from osel.errors import InvalidInputError
 from osel.schema import SCHEMA_VERSION, Example, example_from_dict, validate_record
 
@@ -55,7 +56,7 @@ def canonical_json(obj: Any) -> str:
 
 def compute_identity(examples: tuple[Example, ...] | list[Example]) -> str:
     ordered = sorted(examples, key=lambda e: e.id)
-    payload = canonical_json([e.to_dict() for e in ordered]).encode("utf-8")
+    payload = _jsonio.utf8(canonical_json([e.to_dict() for e in ordered]), "dataset")
     return "sha256:" + hashlib.sha256(payload).hexdigest()
 
 
@@ -81,21 +82,22 @@ def _parse_records(path: Path, text: str) -> tuple[list[tuple[int, Any]], list[R
     errors: list[RowError] = []
     suffix = path.suffix.lower()
     if suffix == ".jsonl":
-        for lineno, line in enumerate(text.splitlines(), start=1):
+        for lineno, line in _jsonio.json_lines(text):
             if not line.strip():
                 continue
             try:
-                records.append((lineno, json.loads(line)))
-            except json.JSONDecodeError as exc:
-                errors.append(RowError(lineno, f"invalid JSON: {exc.msg} (column {exc.colno})"))
+                records.append((lineno, _jsonio.loads(line)))
+            except ValueError as exc:
+                errors.append(RowError(lineno, f"invalid JSON: {_jsonio.error_text(exc)}"))
         return records, errors
     if suffix == ".json":
         if not text.strip():
             return [], []
         try:
-            doc = json.loads(text)
-        except json.JSONDecodeError as exc:
-            errors.append(RowError(exc.lineno, f"invalid JSON: {exc.msg} (column {exc.colno})"))
+            doc = _jsonio.loads(text)
+        except ValueError as exc:
+            err_line = exc.lineno if isinstance(exc, json.JSONDecodeError) else 0
+            errors.append(RowError(err_line, f"invalid JSON: {_jsonio.error_text(exc)}"))
             return [], errors
         if isinstance(doc, dict):
             version = str(doc.get("schema_version", SCHEMA_VERSION))

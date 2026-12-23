@@ -3,7 +3,7 @@
 export const site = {
   name: "Open Source Engineering Lab",
   short: "OSEL",
-  tagline: "OSEL is a local-first toolkit for reproducible AI evaluation, statistical comparison and regression testing.",
+  tagline: "Is the new model or prompt really better? Compare two evaluation runs question by question, see the uncertainty, and catch regressions in CI. Free and local.",
   github: "https://github.com/orridian",
   repo: "https://github.com/orridian/osel",
   // The docs site is built into /docs/ of this website (see .github/workflows/pages.yml).
@@ -15,8 +15,8 @@ export const site = {
     privacy: "orridian.contact@gmail.com",
   },
   status: "alpha",
-  version: "0.1.0a3",
-  lastUpdated: "24 November 2026",
+  version: "0.1.0a7",
+  lastUpdated: "22 December 2026",
 };
 
 /** Prefix an internal path with the deploy base (e.g. "/osel/" on GitHub Pages). Idempotent. */

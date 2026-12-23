@@ -1,0 +1,2469 @@
+{
+  "evalId": "eval-Ab1-2026-12-21T10:00:00",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-21T10:00:00.000Z",
+    "prompts": [
+      {
+        "raw": "Answer in one word. What is the capital of {{country}}?",
+        "label": "concise",
+        "id": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "provider": "openai:gpt-4o-mini",
+        "metrics": {
+          "score": 17.5,
+          "testPassCount": 15,
+          "testFailCount": 5,
+          "testErrorCount": 0,
+          "assertPassCount": 0,
+          "assertFailCount": 0,
+          "totalLatencyMs": 8240,
+          "tokenUsage": {
+            "total": 460,
+            "prompt": 460,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "cost": 0.00024
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Paris",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "1bef091ed87da4e6d1e3c04f944c39a8a337",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of France?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Paris",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "France"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Paris",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "France"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Tokyo",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "e15a4a46124cca4d8d1c7f18fc776d340348",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Japan?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Tokyo",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Japan"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Tokyo",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Japan"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Nairobi",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "5b80b38e2d324ce7c1c28b30842bd2fbbbb2",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Kenya?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Nairobi",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Kenya"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Nairobi",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Kenya"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Expected output to contain \"Lima\"",
+          "namedScores": {
+            "accuracy": 0,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Lima\"",
+              "assertion": {
+                "type": "icontains",
+                "value": "Lima",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "99d98d20671ddccb66b4398fbf9f62c403b9",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 0,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Peru?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "I am not sure.",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "country": "Peru"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Lima",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Peru"
+        },
+        "metadata": {},
+        "failureReason": 1
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Ottawa",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "c822d1431063c1cc42c1f7cdf7cb163934c6",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Canada?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Ottawa",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Canada"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Ottawa",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Canada"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Cairo",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "59275bb6f525191ef5dc2ef7cbc1ef2111ac",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Egypt?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Cairo",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Egypt"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Cairo",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Egypt"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Oslo",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "33d9de73da65643288fbe9ad6120bbee8e83",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Norway?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Oslo",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Norway"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Oslo",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 6,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Norway"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Santiago",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "381922d7011c046520edaada04e187f2853a",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Chile?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Santiago",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Chile"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Santiago",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Chile"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Expected output to contain \"Canberra\"",
+          "namedScores": {
+            "accuracy": 0,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Canberra\"",
+              "assertion": {
+                "type": "icontains",
+                "value": "Canberra",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "9c908a368156405a4d39822041c146221847",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 0,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Australia?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "I am not sure.",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "country": "Australia"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Canberra",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 8,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Australia"
+        },
+        "metadata": {},
+        "failureReason": 1
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "New Delhi",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "b13c9e7a761b0e9f5cd1da5dbe4b1e10fd4f",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of India?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "New Delhi",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "India"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "New Delhi",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 9,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "India"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Brasilia",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "7dcd368bab9fc5fd2724f83864c4387eaffb",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Brazil?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Brasilia",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Brazil"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Brasilia",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 10,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Brazil"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Madrid",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "7872f8555333380b566d8af12fef882d90cf",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Spain?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Madrid",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Spain"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Madrid",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 11,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Spain"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Expected output to contain \"Ankara\"",
+          "namedScores": {
+            "accuracy": 0,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Ankara\"",
+              "assertion": {
+                "type": "icontains",
+                "value": "Ankara",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "514548eeddd7838a2fb5ba4fe0c5f33fa1e4",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 0,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Turkey?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "I am not sure.",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "country": "Turkey"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Ankara",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 12,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Turkey"
+        },
+        "metadata": {},
+        "failureReason": 1
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Hanoi",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "72d7db3b3ffd7f42c37c9baa95865c6e43ac",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Vietnam?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Hanoi",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Vietnam"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Hanoi",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 13,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Vietnam"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Warsaw",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "606552e3c65c6c3bfaf774f0ba66801a21a8",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Poland?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Warsaw",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Poland"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Warsaw",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 14,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Poland"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Accra",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "3e1ad7f6de6a55df45693bebdd4ebe9ca602",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Ghana?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Accra",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Ghana"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Accra",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 15,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Ghana"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Expected output to contain \"Abuja\"",
+          "namedScores": {
+            "accuracy": 0,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Abuja\"",
+              "assertion": {
+                "type": "icontains",
+                "value": "Abuja",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "082c93a47820e7e4817db47a70ea5e4345f6",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 0,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Nigeria?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "I am not sure.",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "country": "Nigeria"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Abuja",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 16,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Nigeria"
+        },
+        "metadata": {},
+        "failureReason": 1
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Vienna",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "36600985622e5030cab25581cad167153429",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Austria?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Vienna",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Austria"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Vienna",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 17,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Austria"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": true,
+          "score": 1.0,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "accuracy": 1,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "icontains",
+                "value": "Havana",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "f4705836d02a074f3bbe0fb5854d5e9654ec",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 1,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Cuba?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "Havana",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 1.0,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "country": "Cuba"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Havana",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 18,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Cuba"
+        },
+        "metadata": {},
+        "failureReason": 0
+      },
+      {
+        "cost": 1.2e-05,
+        "error": null,
+        "gradingResult": {
+          "pass": false,
+          "score": 0.5,
+          "reason": "Expected output to contain \"Ulaanbaatar\"",
+          "namedScores": {
+            "accuracy": 0,
+            "brevity": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to contain \"Ulaanbaatar\"",
+              "assertion": {
+                "type": "icontains",
+                "value": "Ulaanbaatar",
+                "metric": "accuracy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "output.length < 200",
+                "metric": "brevity"
+              }
+            }
+          ]
+        },
+        "id": "2a310a1a69a6a97ee1ae9c810d96b5ed2607",
+        "latencyMs": 412,
+        "namedScores": {
+          "accuracy": 0,
+          "brevity": 1
+        },
+        "prompt": {
+          "raw": "Answer in one word. What is the capital of Mongolia?",
+          "label": "concise"
+        },
+        "promptId": "bcc52bec32da2d20cde356f3937ca14e11fe8e434495fdcba5b75f3839100478",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini"
+        },
+        "response": {
+          "output": "I am not sure.",
+          "tokenUsage": {
+            "total": 23,
+            "prompt": 20,
+            "completion": 3,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "cached": false,
+          "latencyMs": 412
+        },
+        "score": 0.5,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "country": "Mongolia"
+          },
+          "assert": [
+            {
+              "type": "icontains",
+              "value": "Ulaanbaatar",
+              "metric": "accuracy"
+            },
+            {
+              "type": "javascript",
+              "value": "output.length < 200",
+              "metric": "brevity"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 19,
+        "tokenUsage": {
+          "total": 23,
+          "prompt": 20,
+          "completion": 3,
+          "cached": 0,
+          "numRequests": 1
+        },
+        "vars": {
+          "country": "Mongolia"
+        },
+        "metadata": {},
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 15,
+      "failures": 5,
+      "errors": 0,
+      "tokenUsage": {
+        "total": 460,
+        "prompt": 460,
+        "completion": 0,
+        "cached": 0,
+        "numRequests": 1
+      },
+      "durationMs": 9100
+    }
+  },
+  "config": {
+    "description": "capital cities",
+    "prompts": [
+      "Answer in one word. What is the capital of {{country}}?"
+    ],
+    "providers": [
+      "openai:gpt-4o-mini"
+    ],
+    "tests": [
+      {
+        "vars": {
+          "country": "France"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Paris",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Japan"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Tokyo",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Kenya"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Nairobi",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Peru"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Lima",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Canada"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Ottawa",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Egypt"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Cairo",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Norway"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Oslo",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Chile"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Santiago",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Australia"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Canberra",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "India"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "New Delhi",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Brazil"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Brasilia",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Spain"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Madrid",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Turkey"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Ankara",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Vietnam"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Hanoi",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Poland"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Warsaw",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Ghana"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Accra",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Nigeria"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Abuja",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Austria"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Vienna",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Cuba"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Havana",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "country": "Mongolia"
+        },
+        "assert": [
+          {
+            "type": "icontains",
+            "value": "Ulaanbaatar",
+            "metric": "accuracy"
+          },
+          {
+            "type": "javascript",
+            "value": "output.length < 200",
+            "metric": "brevity"
+          }
+        ]
+      }
+    ]
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v22.11.0",
+    "platform": "linux",
+    "arch": "x64",
+    "exportedAt": "2026-12-21T10:00:00.000Z",
+    "evaluationCreatedAt": "2026-12-21T10:00:00.000Z"
+  }
+}
